@@ -15,113 +15,42 @@
       --panel: rgba(15, 21, 40, 0.9);
       --border: #2e3b64;
       --accent: #facc15;
-      --p1: #ef4444;
-      --p2: #3b82f6;
-      --p3: #22c55e;
-      --p4: #a855f7;
     }
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg-deep);
-      color: #f8fafc;
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg-deep); color: #f8fafc;
       font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
     }
-    .font-pixel {
-      font-family: 'Press Start 2P', 'Courier New', monospace;
-    }
-    canvas#gameCanvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-    }
-    .pixel-border {
-      border: 2px solid #475569;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    .pixel-btn {
-      position: relative;
-      transition: transform 0.06s ease, filter 0.1s ease;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.6);
-    }
-    .pixel-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
-    }
+    .font-pixel { font-family: 'Press Start 2P', 'Courier New', monospace; }
+    canvas#gameCanvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+    .pixel-border { border: 2px solid #475569; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+    .pixel-btn { position: relative; transition: transform 0.06s ease, filter 0.1s ease; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.6); }
+    .pixel-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6); }
     .touch-btn {
-      touch-action: none;
-      background: rgba(15, 23, 42, 0.62);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(4px);
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      transition: transform 0.05s ease, background 0.08s ease;
+      touch-action: none; background: rgba(15, 23, 42, 0.62); border: 2px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(4px); color: #f8fafc; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; transition: transform 0.05s ease, background 0.08s ease;
     }
-    .touch-btn.active {
-      background: rgba(250, 204, 21, 0.42);
-      border-color: #facc15;
-      transform: scale(0.94);
-    }
-    .char-card {
-      transition: transform 0.1s ease, border-color 0.1s ease, background 0.1s ease;
-    }
-    .char-card:hover {
-      transform: translateY(-2px);
-    }
-    .char-card.selected {
-      border-color: #facc15;
-      background: rgba(250, 204, 21, 0.14);
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
-    }
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #475569;
-      border-radius: 3px;
-    }
+    .touch-btn.active { background: rgba(250, 204, 21, 0.42); border-color: #facc15; transform: scale(0.94); }
+    .char-card { transition: transform 0.1s ease, border-color 0.1s ease, background 0.1s ease; }
+    .char-card:hover { transform: translateY(-2px); }
+    .char-card.selected { border-color: #facc15; background: rgba(250, 204, 21, 0.14); box-shadow: 0 0 16px rgba(250, 204, 21, 0.35); }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 12px rgba(250, 204, 21, 0.55); }
       50% { box-shadow: 0 0 26px rgba(250, 204, 21, 0.95); }
     }
-    .ult-ready {
-      animation: pulseGlow 0.9s infinite;
-      border-color: #facc15 !important;
-      background: rgba(234, 179, 8, 0.38) !important;
-      color: #fef08a !important;
-    }
+    .ult-ready { animation: pulseGlow 0.9s infinite; border-color: #facc15 !important; background: rgba(234, 179, 8, 0.38) !important; color: #fef08a !important; }
     @keyframes rotatePhone {
       0%, 20% { transform: rotate(0deg); }
       55%, 85% { transform: rotate(-90deg); }
       100% { transform: rotate(0deg); }
     }
-    .rotate-icon {
-      animation: rotatePhone 2.2s ease-in-out infinite;
-    }
-    #rotateOverlay {
-      display: none;
-    }
-    @media (orientation: portrait) and (max-width: 780px) {
-      #rotateOverlay.active-guard {
-        display: flex;
-      }
-    }
-    /* Compact layout for short landscape phone screens */
+    .rotate-icon { animation: rotatePhone 2.2s ease-in-out infinite; }
+    #rotateOverlay { display: none; }
+    @media (orientation: portrait) and (max-width: 780px) { #rotateOverlay.active-guard { display: flex; } }
     @media (orientation: landscape) and (max-height: 540px) {
       #topBar { top: 4px; left: 8px; right: 8px; }
       #topBar button { padding: 4px 8px; font-size: 11px; }
@@ -129,19 +58,8 @@
       #matchHud > div { min-width: 116px !important; padding: 3px 7px !important; }
       #matchTimerBox { top: 4px; }
       #touchControls { padding: 8px 18px 10px 18px !important; }
-      #touchControls .touch-btn[data-ctrl="left"],
-      #touchControls .touch-btn[data-ctrl="right"],
-      #touchControls .touch-btn[data-ctrl="jump"],
-      #touchControls .touch-btn[data-ctrl="down"] { font-size: 14px; }
       #touchControls .w-36 { width: 132px; height: 82px; }
       #touchControls .w-14 { width: 48px; height: 48px; font-size: 10px; }
-      #screenMenu .mb-6 { margin-bottom: 12px; }
-      #screenMenu h1 { font-size: 1.55rem !important; margin-bottom: 6px; }
-      #screenMenu .mt-6 { margin-top: 10px; padding: 8px 10px; }
-      #screenSelect .py-2\.5 { padding-top: 6px; padding-bottom: 6px; }
-      #screenSelect .py-3 { padding-top: 6px; padding-bottom: 6px; }
-      #screenSelect .gap-3 { gap: 8px; }
-      #screenResult .p-5 { padding: 14px; }
       #winnerCanvas { width: 96px; height: 96px; }
     }
   </style>
@@ -157,17 +75,13 @@
   <div id="topBar" class="fixed top-2 left-3 right-3 z-30 flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2">
       <button id="btnMenu" class="pixel-btn pixel-border rounded bg-slate-900 px-3 py-1.5 text-xs font-bold">SẢNH</button>
-      <button id="btnAccount" class="pixel-btn pixel-border rounded bg-indigo-900 px-3 py-1.5 text-xs font-bold">👤 <span id="hudUser">Khách</span></button>
+      <button id="btnAccount" class="pixel-btn pixel-border rounded bg-indigo-900 px-3 py-1.5 text-xs font-bold">👤 <span id="hudUser">Vô danh</span></button>
       <span class="pixel-border rounded bg-slate-900/90 px-2.5 py-1 text-xs font-bold text-yellow-300">🪙 <span id="hudCoins">0</span></span>
-      <span id="netStatus" class="pixel-border hidden rounded bg-slate-900/90 px-2.5 py-1 text-xs text-slate-300 sm:inline-block">PeerJS: Chờ</span>
+      <span id="fsStatus" class="pixel-border hidden rounded bg-slate-900/90 px-2.5 py-1 text-xs text-emerald-300 sm:inline-block">FS: Đang nối</span>
+      <span id="netStatus" class="pixel-border hidden rounded bg-slate-900/90 px-2.5 py-1 text-xs text-slate-300 md:inline-block">PeerJS: Chờ</span>
     </div>
     <div class="flex items-center gap-2">
-      <select id="mapSelect" class="pixel-border rounded bg-slate-950 px-2 py-1 text-xs text-slate-200 outline-none">
-        <option value="sunset">Cao Nguyên Hoàng Hôn</option>
-        <option value="sky">Đấu Trường Mây</option>
-        <option value="night">Đêm Trăng Nhật Bản</option>
-      </select>
-      <input id="roomCodeInput" class="pixel-border w-24 rounded bg-slate-950 px-2 py-1 text-xs text-yellow-300 outline-none" placeholder="Mã 6 số" />
+      <input id="roomCodeInput" class="pixel-border w-24 rounded bg-slate-950 px-2 py-1 text-xs text-yellow-300 outline-none" placeholder="Mã phòng" />
       <button id="btnHostRoom" class="pixel-btn pixel-border rounded bg-amber-500 px-3 py-1.5 text-xs font-extrabold text-slate-950">Tạo</button>
       <button id="btnJoinRoom" class="pixel-btn pixel-border rounded bg-blue-600 px-3 py-1.5 text-xs font-extrabold">Vào</button>
     </div>
@@ -178,13 +92,11 @@
     <div class="pixel-border min-w-[130px] rounded bg-slate-900/90 px-3 py-1.5 text-xs">
       <div class="flex justify-between font-bold"><span id="labelP1">P1</span><span id="hpP1">100</span></div>
       <div class="mt-1 h-2 overflow-hidden rounded bg-slate-800"><div id="barP1" class="h-full w-full bg-red-500"></div></div>
-      <div class="mt-1 h-1.5 overflow-hidden rounded bg-slate-800"><div id="mpP1" class="h-full w-1/3 bg-sky-400"></div></div>
     </div>
     <div id="matchTimerBox" class="pixel-border rounded bg-slate-950 px-3 py-1 font-pixel text-xs text-yellow-300">99</div>
     <div class="pixel-border min-w-[130px] rounded bg-slate-900/90 px-3 py-1.5 text-xs">
       <div class="flex justify-between font-bold"><span id="labelP2">P2</span><span id="hpP2">100</span></div>
       <div class="mt-1 h-2 overflow-hidden rounded bg-slate-800"><div id="barP2" class="h-full w-full bg-blue-500"></div></div>
-      <div class="mt-1 h-1.5 overflow-hidden rounded bg-slate-800"><div id="mpP2" class="h-full w-1/3 bg-sky-400"></div></div>
     </div>
   </div>
 
@@ -203,45 +115,45 @@
     <div class="pointer-events-auto flex items-center gap-2">
       <button class="touch-btn h-14 w-14 rounded-full text-xs" data-ctrl="atk">ĐÁNH</button>
       <button class="touch-btn h-14 w-14 rounded-full text-xs" data-ctrl="skill1">SK1</button>
-      <button class="touch-btn h-14 w-14 rounded-full text-xs" data-ctrl="skill2">SK2</button>
       <button class="touch-btn ult-ready h-14 w-14 rounded-full text-xs" data-ctrl="ult">ULT</button>
     </div>
   </div>
 
-  <!-- Menu Screen -->
+  <!-- Menu -->
   <section id="screenMenu" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-slate-950/90 p-4">
     <h1 class="font-pixel mb-6 text-center text-2xl text-yellow-300">ANIME PIXEL BRAWL</h1>
     <div class="flex flex-wrap justify-center gap-3">
       <button id="btnGoSelect" class="pixel-btn pixel-border rounded bg-amber-400 px-6 py-3 text-sm font-extrabold text-slate-950">CHỌN TƯỚNG &amp; ĐẤU</button>
-      <button id="btnBotMatch" class="pixel-btn pixel-border rounded bg-emerald-500 px-6 py-3 text-sm font-extrabold text-slate-950">SOLO BOT</button>
       <button id="btnOpenAdmin" class="pixel-btn pixel-border hidden rounded bg-purple-600 px-5 py-3 text-sm font-extrabold">ADMIN</button>
     </div>
     <div class="pixel-border mt-6 max-w-md rounded bg-slate-900/90 p-3 text-xs text-slate-300">
-      Phím máy tính: <b>A/D</b> di chuyển, <b>W</b> nhảy, <b>J</b> đánh, <b>K</b> Skill 1, <b>L</b> Skill 2, <b>U</b> Ult. Tài khoản Admin mặc định: <b>admin</b> / <b>admin123</b>.
+      Vô danh + Coin đồng bộ Firestore. Admin mặc định: <b>admin</b> / <b>admin123</b>.
     </div>
   </section>
 
-  <!-- Select & Shop Screen -->
+  <!-- Select -->
   <section id="screenSelect" class="fixed inset-0 z-40 hidden flex-col justify-between bg-slate-950/95 p-4 pt-16">
-    <div id="charGrid" class="custom-scroll grid flex-1 grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-5"></div>
-    <div class="mt-3 flex items-center justify-between gap-2">
-      <button id="btnBackFromSelect" class="pixel-btn pixel-border rounded bg-slate-800 px-4 py-2.5 text-xs font-bold">← SẢNH</button>
-      <button id="btnStartMatch" class="pixel-btn pixel-border rounded bg-emerald-500 px-5 py-2.5 text-sm font-extrabold text-slate-950">BẮT ĐẦU TRẬN</button>
+    <div id="charGrid" class="custom-scroll grid flex-1 grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-4"></div>
+    <div class="mt-3 flex justify-between gap-2">
+      <button id="btnBackSelect" class="pixel-btn pixel-border rounded bg-slate-800 px-4 py-2.5 text-xs font-bold">← SẢNH</button>
+      <button id="btnStartMatch" class="pixel-btn pixel-border rounded bg-emerald-500 px-5 py-2.5 text-sm font-extrabold text-slate-950">BẮT ĐẦU</button>
     </div>
   </section>
 
-  <!-- Account Modal -->
+  <!-- Account / Coin Modal -->
   <section id="screenAccount" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
     <div class="pixel-border w-full max-w-sm rounded bg-slate-900 p-5">
-      <h2 class="font-pixel mb-3 text-sm text-yellow-300">TÀI KHOẢN</h2>
+      <h2 class="font-pixel mb-3 text-sm text-yellow-300">TÀI KHOẢN COIN</h2>
       <div class="flex flex-col gap-2">
-        <input id="accUser" class="pixel-border rounded bg-slate-950 px-3 py-2 text-sm outline-none" placeholder="Tên tài khoản" />
+        <div id="anonUidBox" class="rounded bg-slate-950 px-3 py-2 text-[11px] text-slate-300 break-all">UID: Đang đăng nhập vô danh...</div>
+        <input id="accUser" class="pixel-border rounded bg-slate-950 px-3 py-2 text-sm outline-none" placeholder="Tên tài khoản (vd: admin)" />
         <input id="accPass" type="password" class="pixel-border rounded bg-slate-950 px-3 py-2 text-sm outline-none" placeholder="Mật khẩu" />
         <div id="accMsg" class="min-h-[18px] text-xs text-amber-300"></div>
         <div class="flex gap-2">
           <button id="btnAccLogin" class="pixel-btn pixel-border flex-1 rounded bg-amber-400 py-2 text-xs font-extrabold text-slate-950">Đăng nhập</button>
-          <button id="btnAccRegister" class="pixel-btn pixel-border flex-1 rounded bg-emerald-500 py-2 text-xs font-extrabold text-slate-950">Tạo mới</button>
+          <button id="btnAccRegister" class="pixel-btn pixel-border flex-1 rounded bg-emerald-500 py-2 text-xs font-extrabold text-slate-950">Tạo coin</button>
         </div>
+        <button id="btnAccAnon" class="pixel-btn pixel-border rounded bg-indigo-600 py-2 text-xs font-extrabold">Dùng Vô danh</button>
         <button id="btnAccClose" class="pixel-btn pixel-border mt-1 rounded bg-slate-800 py-2 text-xs font-bold">Đóng</button>
       </div>
     </div>
@@ -249,38 +161,74 @@
 
   <!-- Admin Modal -->
   <section id="screenAdmin" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
-    <div class="pixel-border w-full max-w-lg rounded bg-slate-900 p-5">
+    <div class="custom-scroll pixel-border max-h-[90vh] w-full max-w-lg overflow-y-auto rounded bg-slate-900 p-5">
       <div class="mb-3 flex items-center justify-between">
-        <h2 class="font-pixel text-sm text-purple-300">BẢNG ADMIN</h2>
+        <h2 class="font-pixel text-sm text-purple-300">ADMIN COIN &amp; CHỈ SỐ</h2>
         <button id="btnAdminClose" class="pixel-btn pixel-border rounded bg-slate-800 px-3 py-1 text-xs font-bold">Đóng</button>
       </div>
-      <div class="flex flex-col gap-2 text-xs">
-        <div class="flex gap-2">
-          <input id="admTarget" class="pixel-border flex-1 rounded bg-slate-950 px-2 py-1.5 outline-none" placeholder="Tên tài khoản (vd: admin)" />
-          <input id="admCoins" type="number" class="pixel-border w-28 rounded bg-slate-950 px-2 py-1.5 outline-none" placeholder="Xu mới" />
-          <button id="btnAdmGiveCoins" class="pixel-btn pixel-border rounded bg-amber-400 px-3 font-extrabold text-slate-950">Cấp Xu</button>
+      <div class="flex flex-col gap-3 text-xs">
+        <div class="rounded bg-slate-950/80 p-3">
+          <div class="mb-2 font-bold text-yellow-300">Quản lý Coin</div>
+          <div class="flex flex-wrap gap-2">
+            <input id="admTarget" class="pixel-border flex-1 rounded bg-slate-900 px-2 py-1.5 outline-none" placeholder="Tên tài khoản hoặc doc key" />
+            <input id="admCoins" type="number" class="pixel-border w-28 rounded bg-slate-900 px-2 py-1.5 outline-none" placeholder="Coin mới" />
+            <button id="btnAdmSetCoins" class="pixel-btn pixel-border rounded bg-amber-400 px-3 font-extrabold text-slate-950">Lưu</button>
+          </div>
+          <div class="mt-2 flex gap-2">
+            <button id="btnAdmAdd1k" class="pixel-btn pixel-border flex-1 rounded bg-emerald-500 py-1.5 font-extrabold text-slate-950">+1000 Coin (mình)</button>
+            <button id="btnAdmUnlockAll" class="pixel-btn pixel-border flex-1 rounded bg-sky-500 py-1.5 font-extrabold text-slate-950">Mở full tướng</button>
+          </div>
         </div>
-        <div class="flex gap-2">
-          <button id="btnAdmUnlockAll" class="pixel-btn pixel-border flex-1 rounded bg-emerald-500 py-2 font-extrabold text-slate-950">Mở full tướng</button>
-          <button id="btnAdmBoostGoku" class="pixel-btn pixel-border flex-1 rounded bg-orange-500 py-2 font-extrabold text-slate-950">+50 ATK Goku</button>
+
+        <div class="rounded bg-slate-950/80 p-3">
+          <div class="mb-2 font-bold text-rose-300">Chỉnh Máu (HP) &amp; Sát thương chiêu</div>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <select id="admHeroSelect" class="pixel-border col-span-2 rounded bg-slate-900 px-2 py-1.5 outline-none sm:col-span-3"></select>
+            <label class="flex flex-col gap-1">Máu (HP)
+              <input id="admHp" type="number" min="10" class="pixel-border rounded bg-slate-900 px-2 py-1 outline-none" />
+            </label>
+            <label class="flex flex-col gap-1">ATK gốc
+              <input id="admAtk" type="number" min="1" class="pixel-border rounded bg-slate-900 px-2 py-1 outline-none" />
+            </label>
+            <label class="flex flex-col gap-1">Giá Coin
+              <input id="admPrice" type="number" min="0" class="pixel-border rounded bg-slate-900 px-2 py-1 outline-none" />
+            </label>
+            <label class="flex flex-col gap-1">Hệ số Đánh
+              <input id="admDmgAtk" type="number" step="0.05" min="0.1" class="pixel-border rounded bg-slate-900 px-2 py-1 outline-none" />
+            </label>
+            <label class="flex flex-col gap-1">Hệ số SK1
+              <input id="admDmgSk1" type="number" step="0.05" min="0.1" class="pixel-border rounded bg-slate-900 px-2 py-1 outline-none" />
+            </label>
+            <label class="flex flex-col gap-1">Hệ số ULT
+              <input id="admDmgUlt" type="number" step="0.05" min="0.1" class="pixel-border rounded bg-slate-900 px-2 py-1 outline-none" />
+            </label>
+          </div>
+          <div class="mt-2 flex gap-2">
+            <button id="btnAdmSaveHero" class="pixel-btn pixel-border flex-1 rounded bg-purple-500 py-1.5 font-extrabold">Lưu chỉ số tướng</button>
+            <button id="btnAdmResetHero" class="pixel-btn pixel-border rounded bg-slate-700 px-3 py-1.5 font-bold">Mặc định</button>
+          </div>
         </div>
-        <div id="admStatus" class="min-h-[16px] text-emerald-300"></div>
+
+        <div id="admMsg" class="min-h-[16px] text-emerald-300"></div>
       </div>
     </div>
   </section>
 
-  <!-- Result Screen -->
+  <!-- Result -->
   <section id="screenResult" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
     <div class="pixel-border w-full max-w-sm rounded bg-slate-900 p-5 text-center">
       <p id="winnerText" class="font-pixel text-base text-yellow-300">P1 THẮNG</p>
-      <p id="rewardText" class="mt-1 text-xs text-emerald-300">+120 Xu</p>
+      <p id="rewardText" class="mt-1 text-xs text-emerald-300">+100 Coin</p>
       <div class="mx-auto my-3 h-24 w-24"><canvas id="winnerCanvas" width="96" height="96"></canvas></div>
       <button id="btnRematch" class="pixel-btn pixel-border rounded bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950">ĐẤU LẠI</button>
     </div>
   </section>
 
   <script type="module">
-    // Giữ nguyên cấu hình Firebase của bạn (chỉ bật Realtime DB nếu thêm databaseURL)
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
     const firebaseConfig = {
       apiKey: "AIzaSyCQutukbt007e_haq5__4vul8m2lP6Goek",
       authDomain: "apfighter.firebaseapp.com",
@@ -290,226 +238,289 @@
       appId: "1:1098649259997:web:cb7733a59b5e880ad3f034"
     };
 
-    let fb = null, fbDb = null;
-    if (firebaseConfig.databaseURL) {
-      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
-      const dbMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js");
-      fbDb = dbMod.getDatabase(initializeApp(firebaseConfig));
-      fb = dbMod;
-    }
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const dbFs = getFirestore(app);
 
-    const HEROES = [
-      { id: "goku", name: "Goku", color: "#f97316", aura: "#38bdf8", ssj: "#facc15", hp: 140, atk: 24, speed: 5.4, price: 0, sk1: "Khí Cầu", sk2: "Dịch Chuyển", ult: "Kamehameha" },
-      { id: "kuroki", name: "Kuroki", color: "#38bdf8", aura: "#60a5fa", ssj: "#93c5fd", hp: 125, atk: 22, speed: 5.8, price: 0, sk1: "Lướt Trảm", sk2: "Đỡ Kiếm", ult: "Nhất Kiếm" },
-      { id: "akane", name: "Akane", color: "#ef4444", aura: "#fb923c", ssj: "#fde047", hp: 115, atk: 26, speed: 5.1, price: 600, sk1: "Hỏa Cầu", sk2: "Hồi Nhiệt", ult: "Thiên Thạch" },
-      { id: "raijin", name: "Raijin", color: "#eab308", aura: "#22d3ee", ssj: "#fef08a", hp: 120, atk: 23, speed: 6.2, price: 900, sk1: "Lôi Đột", sk2: "Phân Thân", ult: "Thần Lôi" },
-      { id: "haruha", name: "Haruha", color: "#f472b6", aura: "#fbcfe8", ssj: "#f43f5e", hp: 135, atk: 21, speed: 5.5, price: 1200, sk1: "Hoa Trảm", sk2: "Búp Hoa", ult: "Bão Anh Đào" }
+    const $ = (id) => document.getElementById(id);
+    const DEFAULT_CHARS = [
+      { id: "goku", name: "Goku", color: "#f97316", price: 0, hp: 140, atk: 18, dmgAtk: 0.7, dmgSk1: 1.15, dmgUlt: 2.0 },
+      { id: "kuroki", name: "Kuroki", color: "#38bdf8", price: 0, hp: 125, atk: 16, dmgAtk: 0.75, dmgSk1: 1.2, dmgUlt: 1.9 },
+      { id: "akane", name: "Akane", color: "#ef4444", price: 500, hp: 115, atk: 20, dmgAtk: 0.7, dmgSk1: 1.25, dmgUlt: 2.1 },
+      { id: "haruha", name: "Haruha", color: "#f472b6", price: 800, hp: 135, atk: 17, dmgAtk: 0.7, dmgSk1: 1.1, dmgUlt: 1.85 }
     ];
 
-    const ACC_KEY = "apb_accounts_v1";
-    const CUR_KEY = "apb_current_v1";
+    const CFG_KEY = "apb_hero_config_v1";
+    let chars = JSON.parse(localStorage.getItem(CFG_KEY) || "null") || structuredClone(DEFAULT_CHARS);
+
+    const ACC_KEY = "apb_coin_accounts_v1";
+    const CUR_KEY = "apb_coin_current_v1";
+    let anonUid = null;
+
     function loadAccounts() {
       const db = JSON.parse(localStorage.getItem(ACC_KEY) || "{}");
       if (!db.admin) {
-        db.admin = { user: "admin", pass: "admin123", isAdmin: true, coins: 99999, owned: HEROES.map(h => h.id), selected: 0 };
+        db.admin = { user: "admin", pass: "admin123", isAdmin: true, coins: 99999, owned: chars.map(c => c.id), selected: 0 };
         localStorage.setItem(ACC_KEY, JSON.stringify(db));
       }
       return db;
     }
-    function saveAccount(acc) {
-      const db = loadAccounts();
-      db[acc.user] = acc;
-      localStorage.setItem(ACC_KEY, JSON.stringify(db));
-      localStorage.setItem(CUR_KEY, acc.user);
-      if (fb) fb.set(fb.ref(fbDb, `users/${acc.user}`), acc);
-      syncAccountHud();
-    }
 
     const dbInit = loadAccounts();
     const savedName = localStorage.getItem(CUR_KEY);
-    let currentAcc = (savedName && dbInit[savedName]) || { user: "Khách", pass: "", isAdmin: false, coins: 1200, owned: ["goku", "kuroki"], selected: 0 };
+    let currentAcc = (savedName && dbInit[savedName]) || { user: "Vô danh", pass: "", isAdmin: false, coins: 1000, owned: ["goku", "kuroki"], selected: 0 };
 
-    const state = {
-      ctrl: {},
-      mode: "bot",
-      timer: 99,
-      ended: false,
-      camX: 0,
-      shake: 0,
-      peer: null,
-      conn: null,
-      p1: { x: 220, y: 0, vx: 0, vy: 0, facing: 1, hp: 140, maxHp: 140, mp: 45, cd: [0, 0, 0, 0], power: 0, charIdx: 0 },
-      p2: { x: 760, y: 0, vx: 0, vy: 0, facing: -1, hp: 125, maxHp: 125, mp: 45, cd: [0, 0, 0, 0], power: 0, charIdx: 1, botTimer: 0.7 },
-      projectiles: [],
-      beams: [],
-      particles: []
-    };
+    function syncHud() {
+      $("hudUser").textContent = currentAcc.user;
+      $("hudCoins").textContent = currentAcc.coins;
+      $("btnOpenAdmin").classList.toggle("hidden", !currentAcc.isAdmin);
+    }
 
-    const $ = (id) => document.getElementById(id);
+    async function saveHeroConfig() {
+      localStorage.setItem(CFG_KEY, JSON.stringify(chars));
+      if (auth.currentUser) {
+        try {
+          await setDoc(doc(dbFs, "config", "balance"), { heroes: chars, updatedAt: Date.now() }, { merge: true });
+          $("admMsg").textContent = "Đã lưu chỉ số máy & đồng bộ Firestore config/balance.";
+        } catch {
+          $("admMsg").textContent = "Đã lưu chỉ số trên máy (Firestore config bị chặn bởi Rules).";
+        }
+      } else {
+        $("admMsg").textContent = "Đã lưu chỉ số trên máy.";
+      }
+      renderChars();
+    }
+
+    async function loadHeroConfigCloud() {
+      try {
+        const snap = await getDoc(doc(dbFs, "config", "balance"));
+        if (snap.exists() && Array.isArray(snap.data().heroes) && snap.data().heroes.length) {
+          chars = snap.data().heroes;
+          localStorage.setItem(CFG_KEY, JSON.stringify(chars));
+          renderChars();
+          fillAdminHeroForm();
+        }
+      } catch {
+        // Bỏ qua nếu Rules chưa mở nhánh config
+      }
+    }
+
+    async function saveCoinAccount(acc) {
+      const db = loadAccounts();
+      const isNamed = acc.user && acc.user !== "Vô danh";
+      if (isNamed) {
+        db[acc.user] = acc;
+        localStorage.setItem(ACC_KEY, JSON.stringify(db));
+        localStorage.setItem(CUR_KEY, acc.user);
+      } else {
+        localStorage.setItem("apb_anon_coin_v1", JSON.stringify(acc));
+      }
+      syncHud();
+      const docKey = isNamed ? `user_${acc.user}` : (anonUid ? `anon_${anonUid}` : null);
+      if (docKey && auth.currentUser) {
+        try {
+          await setDoc(doc(dbFs, "players", docKey), { ...acc, uid: auth.currentUser.uid, updatedAt: Date.now() }, { merge: true });
+          $("fsStatus").textContent = "FS: Đã lưu";
+        } catch {
+          $("fsStatus").textContent = "FS: Local";
+        }
+      }
+    }
+
+    async function loadAnonCloud(uid) {
+      const localAnon = JSON.parse(localStorage.getItem("apb_anon_coin_v1") || "null");
+      if (localAnon && currentAcc.user === "Vô danh") currentAcc = { ...currentAcc, ...localAnon };
+      try {
+        const snap = await getDoc(doc(dbFs, "players", `anon_${uid}`));
+        if (snap.exists() && currentAcc.user === "Vô danh") {
+          const d = snap.data();
+          currentAcc = {
+            user: "Vô danh", pass: "", isAdmin: false,
+            coins: Number.isFinite(d.coins) ? d.coins : currentAcc.coins,
+            owned: Array.isArray(d.owned) ? d.owned : currentAcc.owned,
+            selected: Number.isInteger(d.selected) ? d.selected : currentAcc.selected
+          };
+        }
+        $("fsStatus").textContent = "FS: Vô danh OK";
+      } catch {
+        $("fsStatus").textContent = "FS: Chờ Rules";
+      }
+      await loadHeroConfigCloud();
+      syncHud();
+      renderChars();
+    }
+
+    onAuthStateChanged(auth, async (u) => {
+      if (u) {
+        anonUid = u.uid;
+        $("anonUidBox").textContent = `UID vô danh: ${u.uid}`;
+        await loadAnonCloud(u.uid);
+      }
+    });
+    signInAnonymously(auth).catch(() => {
+      $("anonUidBox").textContent = "Chưa bật Anonymous Auth (đang dùng máy)";
+      $("fsStatus").textContent = "FS: Offline";
+    });
+
     const showModal = (id, open) => {
       const el = $(id);
       el.classList.toggle("hidden", !open);
       el.classList.toggle("flex", open);
     };
 
-    function syncAccountHud() {
-      $("hudUser").textContent = currentAcc.user;
-      $("hudCoins").textContent = currentAcc.coins;
-      $("btnOpenAdmin").classList.toggle("hidden", !currentAcc.isAdmin);
-      const h = HEROES[currentAcc.selected] || HEROES[0];
-      $("touchControls").querySelector('[data-ctrl="skill1"]').textContent = h.sk1.slice(0, 5);
-      $("touchControls").querySelector('[data-ctrl="skill2"]').textContent = h.sk2.slice(0, 5);
-      $("touchControls").querySelector('[data-ctrl="ult"]').textContent = h.ult.slice(0, 5);
-    }
+    const state = { ctrl: {}, selectedChar: 0, hp: [140, 125], maxHp: [140, 125], peer: null, conn: null };
 
-    function renderChars() {
+    const renderChars = () => {
       const grid = $("charGrid");
       grid.innerHTML = "";
-      HEROES.forEach((h, i) => {
-        const owned = currentAcc.owned.includes(h.id);
-        const sel = currentAcc.selected === i;
+      chars.forEach((c, i) => {
+        const owned = currentAcc.owned.includes(c.id);
+        const sel = state.selectedChar === i;
         const el = document.createElement("button");
         el.className = `char-card pixel-border rounded bg-slate-900 p-3 text-left ${sel ? "selected" : ""}`;
         el.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="h-3.5 w-3.5 rounded-full" style="background:${h.color}"></span>
-            <span class="text-[10px] font-bold ${owned ? "text-emerald-400" : "text-yellow-300"}">${owned ? (sel ? "ĐÃ CHỌN" : "SỞ HỮU") : h.price + " Xu"}</span>
-          </div>
-          <div class="mt-2 font-extrabold text-sm">${h.name}</div>
-          <div class="mt-1 text-[10px] text-slate-400">HP ${h.hp} • ATK ${h.atk}</div>
-          <div class="mt-1 text-[10px] text-sky-300">${h.sk1} / ${h.ult}</div>
+          <div class="flex justify-between"><span class="h-3 w-3 rounded-full" style="background:${c.color}"></span><span class="text-[10px] ${owned ? "text-emerald-400" : "text-yellow-300"}">${owned ? (sel ? "ĐÃ CHỌN" : "SỞ HỮU") : c.price + " Coin"}</span></div>
+          <div class="mt-2 font-bold">${c.name}</div>
+          <div class="mt-1 text-[10px] text-slate-400">HP ${c.hp} • ATK ${c.atk}</div>
+          <div class="text-[10px] text-amber-300">Đánh x${c.dmgAtk} • SK1 x${c.dmgSk1} • ULT x${c.dmgUlt}</div>
         `;
         el.onclick = () => {
           if (owned) {
+            state.selectedChar = i;
             currentAcc.selected = i;
-            if (currentAcc.user !== "Khách") saveAccount(currentAcc);
+            saveCoinAccount(currentAcc);
           } else {
-            if (currentAcc.coins < h.price) return alert("Không đủ Xu!");
-            currentAcc.coins -= h.price;
-            currentAcc.owned.push(h.id);
+            if (currentAcc.coins < c.price) return alert("Không đủ Coin!");
+            currentAcc.coins -= c.price;
+            currentAcc.owned.push(c.id);
+            state.selectedChar = i;
             currentAcc.selected = i;
-            if (currentAcc.user !== "Khách") saveAccount(currentAcc);
+            saveCoinAccount(currentAcc);
           }
-          syncAccountHud();
           renderChars();
         };
         grid.appendChild(el);
       });
+    };
+
+    function fillAdminHeroForm() {
+      const sel = $("admHeroSelect");
+      const curIdx = Number(sel.value) || 0;
+      sel.innerHTML = chars.map((c, i) => `<option value="${i}">${c.name} (HP ${c.hp}, ATK ${c.atk})</option>`).join("");
+      sel.value = String(Math.min(curIdx, chars.length - 1));
+      const h = chars[Number(sel.value)] || chars[0];
+      $("admHp").value = h.hp;
+      $("admAtk").value = h.atk;
+      $("admPrice").value = h.price;
+      $("admDmgAtk").value = h.dmgAtk;
+      $("admDmgSk1").value = h.dmgSk1;
+      $("admDmgUlt").value = h.dmgUlt;
     }
 
-    function resetMatch(mode = state.mode) {
-      state.mode = mode;
-      state.timer = 99;
-      state.ended = false;
-      state.camX = 0;
-      state.shake = 0;
-      state.projectiles = [];
-      state.beams = [];
-      state.particles = [];
-      const h1 = HEROES[currentAcc.selected] || HEROES[0];
-      const h2 = HEROES[(currentAcc.selected + 1) % HEROES.length];
-      const ground = canvas.height * 0.76;
-      state.p1 = { x: 240, y: ground, vx: 0, vy: 0, facing: 1, hp: h1.hp, maxHp: h1.hp, mp: 45, cd: [0, 0, 0, 0], power: 0, charIdx: currentAcc.selected };
-      state.p2 = { x: 960, y: ground, vx: 0, vy: 0, facing: -1, hp: h2.hp, maxHp: h2.hp, mp: 45, cd: [0, 0, 0, 0], power: 0, charIdx: (currentAcc.selected + 1) % HEROES.length, botTimer: 0.7 };
-      $("labelP1").textContent = h1.name;
-      $("labelP2").textContent = mode === "bot" ? `Bot ${h2.name}` : h2.name;
-      showModal("screenMenu", false);
-      showModal("screenSelect", false);
-      showModal("screenResult", false);
-    }
+    $("admHeroSelect").onchange = fillAdminHeroForm;
+    $("btnAdmSaveHero").onclick = async () => {
+      const idx = Number($("admHeroSelect").value) || 0;
+      chars[idx].hp = Math.max(10, Number($("admHp").value) || chars[idx].hp);
+      chars[idx].atk = Math.max(1, Number($("admAtk").value) || chars[idx].atk);
+      chars[idx].price = Math.max(0, Number($("admPrice").value) || 0);
+      chars[idx].dmgAtk = Math.max(0.1, Number($("admDmgAtk").value) || chars[idx].dmgAtk);
+      chars[idx].dmgSk1 = Math.max(0.1, Number($("admDmgSk1").value) || chars[idx].dmgSk1);
+      chars[idx].dmgUlt = Math.max(0.1, Number($("admDmgUlt").value) || chars[idx].dmgUlt);
+      fillAdminHeroForm();
+      await saveHeroConfig();
+    };
+    $("btnAdmResetHero").onclick = async () => {
+      chars = structuredClone(DEFAULT_CHARS);
+      fillAdminHeroForm();
+      await saveHeroConfig();
+    };
 
-    function spawnHit(x, y, color, count = 10) {
-      for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 2 + Math.random() * 6;
-        state.particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 2, color, life: 24 });
+    // Account & Admin actions
+    $("btnAccount").onclick = () => showModal("screenAccount", true);
+    $("btnAccClose").onclick = () => showModal("screenAccount", false);
+    $("btnOpenAdmin").onclick = () => { $("admTarget").value = currentAcc.user; fillAdminHeroForm(); showModal("screenAdmin", true); };
+    $("btnAdminClose").onclick = () => showModal("screenAdmin", false);
+
+    $("btnAccAnon").onclick = async () => {
+      currentAcc = { user: "Vô danh", pass: "", isAdmin: false, coins: 1000, owned: ["goku", "kuroki"], selected: 0 };
+      if (anonUid) await loadAnonCloud(anonUid);
+      else syncHud();
+      showModal("screenAccount", false);
+    };
+    $("btnAccRegister").onclick = async () => {
+      const u = $("accUser").value.trim().toLowerCase(), p = $("accPass").value.trim();
+      if (u.length < 3 || p.length < 3) return $("accMsg").textContent = "Tối thiểu 3 ký tự.";
+      const db = loadAccounts();
+      if (db[u]) return $("accMsg").textContent = "Tài khoản đã tồn tại.";
+      currentAcc = { user: u, pass: p, isAdmin: false, coins: 1200, owned: ["goku", "kuroki"], selected: 0 };
+      await saveCoinAccount(currentAcc);
+      showModal("screenAccount", false);
+    };
+    $("btnAccLogin").onclick = async () => {
+      const u = $("accUser").value.trim().toLowerCase(), p = $("accPass").value.trim();
+      const db = loadAccounts();
+      if (!db[u] || db[u].pass !== p) return $("accMsg").textContent = "Sai tài khoản hoặc mật khẩu.";
+      currentAcc = db[u];
+      state.selectedChar = currentAcc.selected || 0;
+      localStorage.setItem(CUR_KEY, u);
+      await saveCoinAccount(currentAcc);
+      showModal("screenAccount", false);
+    };
+    $("btnAdmSetCoins").onclick = async () => {
+      const raw = $("admTarget").value.trim().toLowerCase();
+      const val = Number($("admCoins").value);
+      if (!Number.isFinite(val)) return;
+      const db = loadAccounts();
+      if (db[raw]) {
+        db[raw].coins = val;
+        await saveCoinAccount(db[raw]);
+        if (currentAcc.user === raw) currentAcc = db[raw];
+        $("admMsg").textContent = `Đã đặt ${raw} = ${val} Coin.`;
+      } else if (auth.currentUser) {
+        await setDoc(doc(dbFs, "players", raw), { coins: val, updatedAt: Date.now() }, { merge: true });
+        $("admMsg").textContent = `Đã ghi Firestore players/${raw} = ${val} Coin.`;
       }
-    }
+      syncHud();
+    };
+    $("btnAdmAdd1k").onclick = async () => {
+      currentAcc.coins += 1000;
+      await saveCoinAccount(currentAcc);
+      $("admMsg").textContent = `Coin hiện tại: ${currentAcc.coins}`;
+    };
+    $("btnAdmUnlockAll").onclick = async () => {
+      currentAcc.owned = chars.map(c => c.id);
+      await saveCoinAccount(currentAcc);
+      renderChars();
+      $("admMsg").textContent = "Đã mở full tướng.";
+    };
 
-    function useAction(actor, target, slot) {
-      const h = HEROES[actor.charIdx];
-      const costs = [0, 18, 22, 55];
-      const cds = [0.35, 1.2, 1.8, 4.0];
-      if (actor.cd[slot] > 0 || actor.mp < costs[slot]) return;
-      actor.mp = Math.max(0, Math.min(100, actor.mp - costs[slot] + (slot === 0 ? 16 : 0)));
-      actor.cd[slot] = cds[slot];
-
-      if (slot === 0) {
-        if (Math.abs(actor.x - target.x) < 95 && Math.abs(actor.y - target.y) < 70) {
-          target.hp = Math.max(0, target.hp - h.atk * 0.75);
-          state.shake = 5;
-          spawnHit(target.x, target.y - 36, h.color, 7);
-        }
-      } else if (slot === 1) {
-        state.projectiles.push({ owner: actor, x: actor.x + actor.facing * 26, y: actor.y - 34, vx: actor.facing * 12, dmg: h.atk * 1.15, color: h.aura, life: 65 });
-      } else if (slot === 2) {
-        if (h.id === "akane" || h.id === "haruha") {
-          actor.hp = Math.min(actor.maxHp, actor.hp + 26);
-          spawnHit(actor.x, actor.y - 30, "#4ade80", 10);
-        } else {
-          actor.x = Math.max(60, Math.min(1540, target.x - actor.facing * 60));
-          actor.facing = target.x >= actor.x ? 1 : -1;
-          target.hp = Math.max(0, target.hp - h.atk * 0.9);
-          spawnHit(target.x, target.y - 36, h.aura, 10);
-        }
-      } else if (slot === 3) {
-        actor.power = 260;
-        state.beams.push({ owner: actor, x: actor.x, y: actor.y - 42, dir: actor.facing, dmg: h.atk * 2.1, color: h.ssj, life: 24, hit: false });
-        state.shake = 12;
-      }
-
-      if (state.conn?.open && actor === state.p1) {
-        state.conn.send({ type: "sync", p1: { x: state.p1.x, y: state.p1.y, hp: state.p1.hp, mp: state.p1.mp, facing: state.p1.facing, power: state.p1.power } });
-      }
-    }
-
-    // Touch & Keyboard
+    // Controls & PeerJS
     document.querySelectorAll(".touch-btn").forEach((btn) => {
       const k = btn.dataset.ctrl;
-      const press = (v) => {
+      const set = (v) => {
         state.ctrl[k] = v;
         btn.classList.toggle("active", v);
-        if (v && k === "atk") useAction(state.p1, state.p2, 0);
-        if (v && k === "skill1") useAction(state.p1, state.p2, 1);
-        if (v && k === "skill2") useAction(state.p1, state.p2, 2);
-        if (v && k === "ult") useAction(state.p1, state.p2, 3);
-      };
-      btn.addEventListener("pointerdown", (e) => { e.preventDefault(); press(true); });
-      ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => btn.addEventListener(ev, () => press(false)));
-    });
-    addEventListener("keydown", (e) => {
-      const k = e.key.toLowerCase();
-      if (k === "a" || e.key === "ArrowLeft") state.ctrl.left = true;
-      if (k === "d" || e.key === "ArrowRight") state.ctrl.right = true;
-      if (k === "w" || e.key === "ArrowUp") state.ctrl.jump = true;
-      if (k === "j") useAction(state.p1, state.p2, 0);
-      if (k === "k") useAction(state.p1, state.p2, 1);
-      if (k === "l") useAction(state.p1, state.p2, 2);
-      if (k === "u") useAction(state.p1, state.p2, 3);
-    });
-    addEventListener("keyup", (e) => {
-      const k = e.key.toLowerCase();
-      if (k === "a" || e.key === "ArrowLeft") state.ctrl.left = false;
-      if (k === "d" || e.key === "ArrowRight") state.ctrl.right = false;
-      if (k === "w" || e.key === "ArrowUp") state.ctrl.jump = false;
-    });
-
-    // PeerJS room
-    function bindPeer(conn) {
-      state.conn = conn;
-      state.mode = "online";
-      $("netStatus").textContent = "PeerJS: Đã nối";
-      conn.on("data", (d) => {
-        if (d?.type === "sync" && d.p1) {
-          Object.assign(state.p2, d.p1);
+        if (v && (k === "atk" || k === "skill1" || k === "ult")) {
+          const hero = chars[state.selectedChar] || chars[0];
+          const mult = k === "ult" ? hero.dmgUlt : (k === "skill1" ? hero.dmgSk1 : hero.dmgAtk);
+          const dmg = Math.max(1, Math.round(hero.atk * mult));
+          state.hp[1] = Math.max(0, state.hp[1] - dmg);
         }
-      });
-    }
+        if (state.conn?.open) state.conn.send({ ctrl: state.ctrl, hp: state.hp });
+      };
+      btn.addEventListener("pointerdown", (e) => { e.preventDefault(); set(true); });
+      ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => btn.addEventListener(ev, () => set(false)));
+    });
+    const bindPeer = (conn) => {
+      state.conn = conn;
+      $("netStatus").textContent = "PeerJS: Đã nối";
+      conn.on("data", (d) => { if (d?.hp) state.hp = d.hp; });
+    };
     $("btnHostRoom").onclick = () => {
-      const code = $("roomCodeInput").value.trim() || String(Math.floor(100000 + Math.random() * 900000));
+      const code = ($("roomCodeInput").value.trim() || String(Math.floor(100000 + Math.random() * 900000)));
       $("roomCodeInput").value = code;
       state.peer = new Peer("apb-" + code);
-      state.peer.on("open", () => { $("netStatus").textContent = "Phòng " + code; });
+      state.peer.on("open", () => { $("netStatus").textContent = "PeerJS: Phòng " + code; });
       state.peer.on("connection", bindPeer);
     };
     $("btnJoinRoom").onclick = () => {
@@ -519,207 +530,55 @@
       state.peer.on("open", () => bindPeer(state.peer.connect("apb-" + code)));
     };
 
-    // UI events
     $("btnMenu").onclick = () => showModal("screenMenu", true);
     $("btnGoSelect").onclick = () => { renderChars(); showModal("screenSelect", true); };
-    $("btnBackFromSelect").onclick = () => showModal("screenSelect", false);
-    $("btnBotMatch").onclick = () => resetMatch("bot");
-    $("btnStartMatch").onclick = () => resetMatch(state.conn?.open ? "online" : "bot");
-    $("btnRematch").onclick = () => resetMatch(state.mode);
-    $("btnAccount").onclick = () => showModal("screenAccount", true);
-    $("btnAccClose").onclick = () => showModal("screenAccount", false);
-    $("btnOpenAdmin").onclick = () => showModal("screenAdmin", true);
-    $("btnAdminClose").onclick = () => showModal("screenAdmin", false);
+    $("btnBackSelect").onclick = () => showModal("screenSelect", false);
+    const startMatch = () => {
+      const h1 = chars[state.selectedChar] || chars[0];
+      const h2 = chars[(state.selectedChar + 1) % chars.length];
+      state.maxHp = [h1.hp, h2.hp];
+      state.hp = [h1.hp, h2.hp];
+      $("labelP1").textContent = h1.name;
+      $("labelP2").textContent = h2.name;
+      showModal("screenMenu", false);
+      showModal("screenSelect", false);
+      showModal("screenResult", false);
+    };
+    $("btnStartMatch").onclick = startMatch;
+    $("btnRematch").onclick = startMatch;
 
-    $("btnAccRegister").onclick = () => {
-      const u = $("accUser").value.trim().toLowerCase(), p = $("accPass").value.trim();
-      if (u.length < 3 || p.length < 3) return $("accMsg").textContent = "Tối thiểu 3 ký tự.";
-      const db = loadAccounts();
-      if (db[u]) return $("accMsg").textContent = "Tài khoản đã tồn tại.";
-      currentAcc = { user: u, pass: p, isAdmin: false, coins: 1500, owned: ["goku", "kuroki"], selected: 0 };
-      saveAccount(currentAcc);
-      showModal("screenAccount", false);
-    };
-    $("btnAccLogin").onclick = () => {
-      const u = $("accUser").value.trim().toLowerCase(), p = $("accPass").value.trim();
-      const db = loadAccounts();
-      if (!db[u] || db[u].pass !== p) return $("accMsg").textContent = "Sai tài khoản hoặc mật khẩu.";
-      currentAcc = db[u];
-      localStorage.setItem(CUR_KEY, u);
-      syncAccountHud();
-      showModal("screenAccount", false);
-    };
-    $("btnAdmGiveCoins").onclick = () => {
-      const db = loadAccounts();
-      const target = db[$("admTarget").value.trim().toLowerCase()];
-      if (!target) return $("admStatus").textContent = "Không tìm thấy user.";
-      target.coins = Number($("admCoins").value) || target.coins;
-      localStorage.setItem(ACC_KEY, JSON.stringify(db));
-      if (currentAcc.user === target.user) currentAcc = target;
-      syncAccountHud();
-      $("admStatus").textContent = `Đã cập nhật ${target.user}: ${target.coins} Xu.`;
-    };
-    $("btnAdmUnlockAll").onclick = () => {
-      currentAcc.owned = HEROES.map(h => h.id);
-      if (currentAcc.user !== "Khách") saveAccount(currentAcc);
-      renderChars();
-      $("admStatus").textContent = "Đã mở full tướng.";
-    };
-    $("btnAdmBoostGoku").onclick = () => {
-      HEROES[0].atk += 50;
-      renderChars();
-      $("admStatus").textContent = `Goku ATK hiện tại: ${HEROES[0].atk}.`;
-    };
-
-    // Canvas Loop
     const canvas = $("gameCanvas");
     const ctx = canvas.getContext("2d");
     const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
     addEventListener("resize", resize);
     resize();
 
-    const WORLD_W = 1600;
-    let lastTick = performance.now();
-
-    function drawFighter(f) {
-      const h = HEROES[f.charIdx] || HEROES[0];
-      const sx = f.x - state.camX;
-      ctx.save();
-      ctx.translate(sx, f.y);
-      if (f.power > 0) {
-        ctx.fillStyle = h.ssj + "44";
-        ctx.beginPath(); ctx.arc(0, -34, 42, 0, Math.PI * 2); ctx.fill();
+    let px = 160;
+    const loop = () => {
+      if (state.ctrl.left) px -= 4;
+      if (state.ctrl.right) px += 4;
+      px = Math.max(40, Math.min(canvas.width - 40, px));
+      ctx.fillStyle = "#0b0e1a"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(0, canvas.height * 0.72, canvas.width, canvas.height * 0.28);
+      ctx.fillStyle = chars[state.selectedChar].color; ctx.fillRect(px - 18, canvas.height * 0.72 - 44, 36, 44);
+      const p1Pct = Math.max(0, Math.min(100, (state.hp[0] / (state.maxHp[0] || 100)) * 100));
+      const p2Pct = Math.max(0, Math.min(100, (state.hp[1] / (state.maxHp[1] || 100)) * 100));
+      $("barP1").style.width = p1Pct + "%"; $("hpP1").textContent = `${state.hp[0]}/${state.maxHp[0]}`;
+      $("barP2").style.width = p2Pct + "%"; $("hpP2").textContent = `${state.hp[1]}/${state.maxHp[1]}`;
+      if (state.hp[1] <= 0 && !$("screenResult").classList.contains("flex")) {
+        currentAcc.coins += 100;
+        saveCoinAccount(currentAcc);
+        $("winnerText").textContent = "P1 THẮNG";
+        $("rewardText").textContent = "+100 Coin";
+        showModal("screenResult", true);
       }
-      ctx.scale(f.facing, 1);
-      ctx.fillStyle = h.color;
-      ctx.fillRect(-18, -56, 36, 56);
-      ctx.fillStyle = f.power > 0 ? h.ssj : "#111827";
-      ctx.fillRect(-15, -74, 30, 18);
-      ctx.fillStyle = "#f8fafc";
-      ctx.fillRect(4, -67, 8, 5);
-      ctx.restore();
-    }
-
-    function loop(now) {
-      const dt = Math.min(0.05, (now - lastTick) / 1000);
-      lastTick = now;
-      const ground = canvas.height * 0.76;
-
-      if (!$("screenMenu").classList.contains("flex") && !state.ended) {
-        state.timer = Math.max(0, state.timer - dt);
-        $("matchTimerBox").textContent = Math.ceil(state.timer);
-
-        const h1 = HEROES[state.p1.charIdx] || HEROES[0];
-        state.p1.vx = 0;
-        if (state.ctrl.left) { state.p1.vx = -h1.speed; state.p1.facing = -1; }
-        if (state.ctrl.right) { state.p1.vx = h1.speed; state.p1.facing = 1; }
-        if (state.ctrl.jump && state.p1.y >= ground - 1) state.p1.vy = -13.5;
-
-        if (state.mode === "bot") {
-          const h2 = HEROES[state.p2.charIdx] || HEROES[1];
-          state.p2.facing = state.p1.x >= state.p2.x ? 1 : -1;
-          const dist = Math.abs(state.p1.x - state.p2.x);
-          state.p2.vx = dist > 130 ? state.p2.facing * h2.speed * 0.65 : 0;
-          state.p2.botTimer -= dt;
-          if (state.p2.botTimer <= 0) {
-            state.p2.botTimer = 0.85;
-            if (state.p2.mp >= 55) useAction(state.p2, state.p1, 3);
-            else if (dist < 100) useAction(state.p2, state.p1, 0);
-            else useAction(state.p2, state.p1, 1);
-          }
-        }
-
-        [state.p1, state.p2].forEach((f) => {
-          f.x = Math.max(50, Math.min(WORLD_W - 50, f.x + f.vx));
-          f.vy += 0.68;
-          f.y += f.vy;
-          if (f.y >= ground) { f.y = ground; f.vy = 0; }
-          f.mp = Math.min(100, f.mp + dt * 7);
-          f.power = Math.max(0, f.power - 1);
-          f.cd = f.cd.map(c => Math.max(0, c - dt));
-        });
-
-        state.projectiles = state.projectiles.filter((p) => {
-          p.x += p.vx; p.life--;
-          const target = p.owner === state.p1 ? state.p2 : state.p1;
-          if (Math.abs(p.x - target.x) < 34 && Math.abs(p.y - (target.y - 36)) < 44) {
-            target.hp = Math.max(0, target.hp - p.dmg);
-            spawnHit(target.x, target.y - 36, p.color, 8);
-            return false;
-          }
-          return p.life > 0;
-        });
-
-        state.beams = state.beams.filter((b) => {
-          b.life--;
-          const target = b.owner === state.p1 ? state.p2 : state.p1;
-          if (!b.hit && Math.abs(target.y - b.y) < 70 && (b.dir > 0 ? target.x >= b.x : target.x <= b.x)) {
-            target.hp = Math.max(0, target.hp - b.dmg);
-            b.hit = true;
-          }
-          return b.life > 0;
-        });
-
-        state.particles = state.particles.filter((pt) => { pt.x += pt.vx; pt.y += pt.vy; pt.life--; return pt.life > 0; });
-
-        if (state.conn?.open) {
-          state.conn.send({ type: "sync", p1: { x: state.p1.x, y: state.p1.y, hp: state.p1.hp, mp: state.p1.mp, facing: state.p1.facing, power: state.p1.power } });
-        }
-
-        if (state.p1.hp <= 0 || state.p2.hp <= 0 || state.timer <= 0) {
-          state.ended = true;
-          const win = state.p1.hp >= state.p2.hp;
-          const reward = win ? 140 : 40;
-          currentAcc.coins += reward;
-          if (currentAcc.user !== "Khách") saveAccount(currentAcc);
-          else syncAccountHud();
-          $("winnerText").textContent = win ? `${HEROES[state.p1.charIdx].name.toUpperCase()} THẮNG!` : `${HEROES[state.p2.charIdx].name.toUpperCase()} THẮNG!`;
-          $("rewardText").textContent = `+${reward} Xu`;
-          const wctx = $("winnerCanvas").getContext("2d");
-          wctx.clearRect(0, 0, 96, 96);
-          wctx.fillStyle = HEROES[win ? state.p1.charIdx : state.p2.charIdx].color;
-          wctx.fillRect(28, 22, 40, 56);
-          showModal("screenResult", true);
-        }
-      }
-
-      const targetCam = Math.max(0, Math.min(WORLD_W - canvas.width, state.p1.x - canvas.width * 0.4));
-      state.camX += (targetCam - state.camX) * 0.14;
-
-      ctx.save();
-      if (state.shake > 0) {
-        ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
-        state.shake = Math.max(0, state.shake - 0.8);
-      }
-
-      const mapId = $("mapSelect").value;
-      ctx.fillStyle = mapId === "sky" ? "#0369a1" : mapId === "night" ? "#090d1f" : "#1e1b4b";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = mapId === "sky" ? "#e0f2fe" : "#334155";
-      ctx.fillRect(0, ground, canvas.width, canvas.height - ground);
-
-      drawFighter(ctx, state.p1);
-      drawFighter(ctx, state.p2);
-
-      state.projectiles.forEach((p) => { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x - state.camX, p.y, 12, 0, Math.PI * 2); ctx.fill(); });
-      state.beams.forEach((b) => { ctx.fillStyle = b.color; ctx.fillRect(b.dir > 0 ? b.x - state.camX : b.x - state.camX - 700, b.y - 18, 700, 36); });
-      state.particles.forEach((pt) => { ctx.fillStyle = pt.color; ctx.fillRect(pt.x - state.camX - 3, pt.y - 3, 6, 6); });
-      ctx.restore();
-
-      $("barP1").style.width = `${Math.max(0, state.p1.hp / state.p1.maxHp * 100)}%`;
-      $("hpP1").textContent = Math.ceil(state.p1.hp);
-      $("mpP1").style.width = `${state.p1.mp}%`;
-      $("barP2").style.width = `${Math.max(0, state.p2.hp / state.p2.maxHp * 100)}%`;
-      $("hpP2").textContent = Math.ceil(state.p2.hp);
-      $("mpP2").style.width = `${state.p2.mp}%`;
-      $("touchControls").querySelector('[data-ctrl="ult"]').classList.toggle("ult-ready", state.p1.mp >= 55);
-
       requestAnimationFrame(loop);
-    }
+    };
 
-    syncAccountHud();
+    syncHud();
     renderChars();
-    requestAnimationFrame(loop);
+    fillAdminHeroForm();
+    loop();
   </script>
 </body>
 </html>
