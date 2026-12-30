@@ -3,12 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Anime Pixel Duel - Full + Goku + Admin</title>
+  <title>Anime Pixel Duel - Complete Edition</title>
   <style>
     :root {
-      --bg: #0f1221; --panel: #191f38; --panel-2: #222a4a;
-      --accent: #ffcc33; --hp: #2ecc71; --hp-enemy: #e74c3c; --mp: #3498db;
-      --text: #f3f6ff; --muted: #9aa7cc; --danger: #ff4d6d;
+      --bg: #0c0f1d;
+      --panel: #171d36;
+      --panel-2: #222b50;
+      --border: #05070f;
+      --accent: #ffcc33;
+      --hp: #22c55e;
+      --hp-enemy: #ef4444;
+      --mp: #38bdf8;
+      --text: #f4f7ff;
+      --muted: #9aa8d0;
+      --danger: #f43f5e;
+      --success: #10b981;
+      --admin: #8b5cf6;
     }
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -22,77 +32,84 @@
 
     #rotateHint {
       display: none; position: fixed; inset: 0; z-index: 9999;
-      background: #0b0d18; color: #fff; align-items: center; justify-content: center;
-      flex-direction: column; text-align: center; padding: 24px;
+      background: #080b14; color: #fff; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center; padding: 24px; gap: 6px;
     }
-    @media (orientation: portrait) and (max-width: 760px) { #rotateHint { display: flex; } }
+    @media (orientation: portrait) and (max-width: 780px) { #rotateHint { display: flex; } }
 
     button, select {
-      border: 2px solid #000; border-radius: 10px;
+      border: 2px solid var(--border); border-radius: 10px;
       background: var(--panel-2); color: var(--text);
       font-weight: 700; padding: 7px 12px; cursor: pointer;
-      box-shadow: 0 3px 0 #000; transition: transform .08s;
+      box-shadow: 0 3px 0 var(--border); transition: transform .07s, filter .12s;
     }
-    button:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
-    button.primary { background: linear-gradient(180deg, #ffd84d, #f59e0b); color: #111; }
-    button.success { background: #10b981; color: #052e1c; }
+    button:hover:not(:disabled) { filter: brightness(1.06); }
+    button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+    button.primary { background: linear-gradient(180deg, #ffe066, #f59e0b); color: #121212; }
+    button.success { background: var(--success); color: #052e16; }
     button.danger { background: var(--danger); color: #fff; }
-    button.admin-btn { background: #7c3aed; color: #fff; }
+    button.admin-btn { background: var(--admin); color: #fff; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
+
     input, textarea {
-      background: #0d1122; border: 2px solid #33406e; border-radius: 8px;
-      color: #fff; padding: 8px 11px; font-size: 13px; outline: none;
+      background: #0a0d1b; border: 2px solid #303d6e; border-radius: 8px;
+      color: var(--text); padding: 8px 11px; font-size: 13px; outline: none;
     }
     input:focus, textarea:focus { border-color: var(--accent); }
+
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .col { display: flex; flex-direction: column; gap: 6px; }
-    .err { color: #ff7a8a; font-size: 12px; min-height: 16px; }
+    .err { color: #fda4af; font-size: 12px; min-height: 16px; }
+    .ok-msg { color: #6ee7b7; font-size: 12px; min-height: 16px; }
     canvas.pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
 
     /* Auth */
     #authScreen {
       align-items: center; justify-content: center;
-      background: radial-gradient(circle at top, #27305c, #0f1221 65%); padding: 16px;
+      background: radial-gradient(circle at top, #283568, #0c0f1d 68%); padding: 16px;
     }
     .auth-card {
-      width: min(430px, 95vw); background: var(--panel); border: 3px solid #000;
-      border-radius: 16px; padding: 18px 22px; box-shadow: 0 8px 0 #000;
+      width: min(440px, 95vw); background: var(--panel); border: 3px solid var(--border);
+      border-radius: 16px; padding: 20px 22px; box-shadow: 0 8px 0 var(--border);
       display: flex; flex-direction: column; gap: 10px;
     }
-    .auth-card h1 { margin: 0; font-size: 21px; color: var(--accent); text-align: center; }
+    .auth-card h1 { margin: 0; font-size: 22px; color: var(--accent); text-align: center; letter-spacing: .5px; }
     .auth-sub { font-size: 12px; color: var(--muted); text-align: center; }
 
-    /* Topbar & Lobby */
+    /* Topbar */
     .topbar {
-      height: 48px; background: #12162a; border-bottom: 2px solid #000;
+      height: 48px; background: #101529; border-bottom: 2px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 12px; gap: 8px; flex-shrink: 0; overflow-x: auto;
     }
     .badge {
-      background: #232b4d; border: 2px solid #000; border-radius: 8px;
-      padding: 4px 9px; font-size: 12px; font-weight: 700; white-space: nowrap;
+      background: #212a4f; border: 2px solid var(--border); border-radius: 8px;
+      padding: 4px 10px; font-size: 12px; font-weight: 700; white-space: nowrap;
     }
     .badge.admin { background: #4c1d95; color: #fde047; }
     .gold { color: var(--accent); }
+
+    /* Lobby */
     .lobby-body {
       flex: 1; display: grid; grid-template-columns: 1.15fr 1fr;
       gap: 12px; padding: 12px; overflow: hidden;
     }
+    @media (max-width: 780px) { .lobby-body { grid-template-columns: 1fr 1fr; padding: 8px; gap: 8px; } }
     .card {
-      background: var(--panel); border: 3px solid #000; border-radius: 14px;
+      background: var(--panel); border: 3px solid var(--border); border-radius: 14px;
       padding: 12px; display: flex; flex-direction: column; gap: 9px;
-      overflow-y: auto; box-shadow: 0 4px 0 #000;
+      overflow-y: auto; box-shadow: 0 4px 0 var(--border);
     }
     .card h2 { margin: 0; font-size: 15px; color: var(--accent); }
     .preview-box {
       display: flex; align-items: center; gap: 12px;
-      background: #101427; border: 2px dashed #33406e; border-radius: 12px; padding: 10px;
+      background: #0d1124; border: 2px dashed #324070; border-radius: 12px; padding: 10px;
     }
-    .skill-list { font-size: 11px; line-height: 1.38; background: #11162b; padding: 7px 9px; border-radius: 8px; }
+    .skill-list { font-size: 11px; line-height: 1.4; background: #0d1124; padding: 7px 9px; border-radius: 8px; }
     .room-code {
-      font-size: 22px; font-weight: 900; letter-spacing: 5px;
-      text-align: center; color: var(--accent); background: #0c1020;
-      border: 2px solid var(--accent); border-radius: 10px; padding: 6px;
+      font-size: 24px; font-weight: 900; letter-spacing: 6px;
+      text-align: center; color: var(--accent); background: #090c18;
+      border: 2px solid var(--accent); border-radius: 10px; padding: 7px;
     }
 
     /* Shop */
@@ -101,73 +118,78 @@
       gap: 10px; padding: 12px; overflow-y: auto;
     }
     .hero-card {
-      background: var(--panel); border: 3px solid #000; border-radius: 14px;
+      background: var(--panel); border: 3px solid var(--border); border-radius: 14px;
       padding: 10px; display: flex; flex-direction: column; gap: 6px;
     }
     .hero-card.selected { border-color: var(--accent); }
 
     /* Admin */
     .admin-grid {
-      flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+      flex: 1; display: grid; grid-template-columns: 1fr 1.1fr;
       gap: 12px; padding: 12px; overflow-y: auto;
     }
     table.adm-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    table.adm-table th, table.adm-table td { border: 1px solid #2e3963; padding: 5px 6px; text-align: left; }
-    table.adm-table th { background: #11162b; color: var(--accent); }
+    table.adm-table th, table.adm-table td { border: 1px solid #2e3b6b; padding: 5px 6px; text-align: left; }
+    table.adm-table th { background: #0d1124; color: var(--accent); }
 
     /* Battle */
     .battle-hud {
       display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px;
-      padding: 5px 12px; background: #12162a; border-bottom: 2px solid #000; align-items: center;
+      padding: 5px 12px; background: #101529; border-bottom: 2px solid var(--border); align-items: center;
     }
-    .bar-wrap { width: 100%; height: 13px; background: #090b14; border: 2px solid #000; border-radius: 6px; overflow: hidden; }
+    .bar-wrap { width: 100%; height: 13px; background: #070912; border: 2px solid var(--border); border-radius: 6px; overflow: hidden; }
     .bar-fill { height: 100%; transition: width .12s linear; }
-    .hp-fill { background: linear-gradient(90deg, #27ae60, #2ecc71); }
-    .hp-enemy { background: linear-gradient(90deg, #c0392b, #e74c3c); }
-    .mp-fill { background: linear-gradient(90deg, #2980b9, #56ccf2); }
+    .hp-fill { background: linear-gradient(90deg, #16a34a, var(--hp)); }
+    .hp-enemy { background: linear-gradient(90deg, #b91c1c, var(--hp-enemy)); }
+    .mp-fill { background: linear-gradient(90deg, #0284c7, var(--mp)); }
     .mp-wrap { height: 7px; margin-top: 2px; }
-    .arena-wrap { flex: 1; position: relative; overflow: hidden; background: #0b0e1c; }
+    .arena-wrap { flex: 1; position: relative; overflow: hidden; background: #090c18; }
     #battleCanvas { width: 100%; height: 100%; display: block; }
     .hud-tag {
       position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-      background: rgba(10,12,24,.82); border: 1px solid #44558d; border-radius: 8px;
-      padding: 3px 12px; font-size: 12px; font-weight: 700; pointer-events: none;
+      background: rgba(9, 12, 24, 0.85); border: 1px solid #475894; border-radius: 8px;
+      padding: 3px 12px; font-size: 12px; font-weight: 700; pointer-events: none; white-space: nowrap;
     }
     .touch-layer {
       position: absolute; inset: 0; pointer-events: none;
-      display: flex; justify-content: space-between; align-items: flex-end; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: flex-end; padding: 10px 12px;
     }
     .pad-group { pointer-events: auto; display: flex; gap: 7px; align-items: center; }
     .touch-btn {
-      width: 56px; height: 56px; border-radius: 14px; font-size: 12px; font-weight: 900;
-      background: rgba(25, 31, 56, 0.8); border: 2px solid rgba(255,255,255,0.28);
-      box-shadow: 0 3px 0 rgba(0,0,0,0.7); display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      width: 58px; height: 58px; border-radius: 14px; font-size: 11px; font-weight: 900;
+      background: rgba(23, 29, 54, 0.84); border: 2px solid rgba(255,255,255,0.3);
+      box-shadow: 0 3px 0 rgba(0,0,0,0.75); display: flex; flex-direction: column;
       align-items: center; justify-content: center; line-height: 1.05;
     }
     .touch-btn.active-press { transform: translateY(2px); border-color: var(--accent); background: rgba(245,158,11,0.45); }
-    .touch-btn.ulti { background: rgba(124, 58, 237, 0.88); border-color: #fde047; }
+    .touch-btn.ulti { background: rgba(124, 58, 237, 0.9); border-color: #fde047; }
     .touch-btn small { font-size: 9px; opacity: 0.9; }
+    .cd-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.62);
+      display: none; align-items: center; justify-content: center; font-size: 13px; color: #fde047;
+    }
 
-    #resultModal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.75); align-items: center; justify-content: center; }
+    #resultModal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.76); align-items: center; justify-content: center; }
     #resultModal.show { display: flex; }
-    .modal-card { background: var(--panel); border: 3px solid var(--accent); border-radius: 16px; padding: 20px 28px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+    .modal-card { background: var(--panel); border: 3px solid var(--accent); border-radius: 16px; padding: 22px 30px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
   </style>
 </head>
 <body>
 
 <div id="rotateHint">
-  <div style="font-size:40px;margin-bottom:8px;">📱↻</div>
+  <div style="font-size:42px;">📱↻</div>
   <strong>Vui lòng xoay ngang điện thoại</strong>
-  <p style="font-size:13px;color:#9aa7cc;">Game đối kháng pixel được thiết kế cho màn hình ngang.</p>
+  <span style="font-size:13px;color:var(--muted);">Đấu trường 1600px và nút điều khiển tay tối ưu cho màn hình ngang.</span>
 </div>
 
-<!-- AUTH -->
+<!-- 1. AUTH -->
 <section id="authScreen" class="screen active">
   <div class="auth-card">
     <h1>⚡ ANIME PIXEL DUEL</h1>
     <div class="auth-sub">Tạo tài khoản lưu Xu, thắng, tướng • Admin mặc định: <b>admin</b> / <b>admin123</b></div>
-    <input id="authUser" type="text" placeholder="Tên tài khoản (vd: kuro99 hoặc admin)" maxlength="18" />
-    <input id="authPass" type="password" placeholder="Mật khẩu" maxlength="24" />
+    <input id="authUser" type="text" placeholder="Tên tài khoản (vd: kuro99 hoặc admin)" maxlength="18" autocomplete="username" />
+    <input id="authPass" type="password" placeholder="Mật khẩu" maxlength="24" autocomplete="current-password" />
     <div id="authErr" class="err"></div>
     <div class="row">
       <button id="btnLogin" class="primary" style="flex:1;">Đăng nhập</button>
@@ -177,7 +199,7 @@
   </div>
 </section>
 
-<!-- LOBBY -->
+<!-- 2. LOBBY -->
 <section id="lobbyScreen" class="screen">
   <div class="topbar">
     <div class="row">
@@ -229,13 +251,13 @@
       </div>
       <div id="roomErr" class="err"></div>
       <div style="font-size:11px;color:var(--muted);">
-        * Mở qua Chrome/Safari để test mượt nhất. Dán <code>firebaseConfig</code> trong code để nối 2 máy khác mạng.
+        * Mở qua Chrome/Safari để test mượt nhất. Dán <code>firebaseConfig</code> ở đầu script để nối 2 máy khác mạng.
       </div>
     </div>
   </div>
 </section>
 
-<!-- SHOP -->
+<!-- 3. SHOP -->
 <section id="shopScreen" class="screen">
   <div class="topbar">
     <div class="row"><button id="btnBackLobby">← Sảnh</button><strong>Nhân Vật & Mua Tướng</strong></div>
@@ -244,7 +266,7 @@
   <div id="shopGrid" class="shop-grid"></div>
 </section>
 
-<!-- ADMIN -->
+<!-- 4. ADMIN -->
 <section id="adminScreen" class="screen">
   <div class="topbar">
     <div class="row"><button id="btnBackAdmin">← Sảnh</button><strong style="color:#fde047;">🛠️ Bảng Điều Khiển Admin</strong></div>
@@ -263,8 +285,8 @@
         <button id="btnAdmUnlockAll" class="success">Mở khóa full tướng</button>
         <button id="btnAdmToggleRole" class="admin-btn">Bật/Tắt Admin</button>
       </div>
-      <div id="admMsg" class="err" style="color:#6ee7b7;"></div>
-      <div style="overflow:auto;max-height:220px;">
+      <div id="admMsg" class="ok-msg"></div>
+      <div style="overflow:auto;max-height:240px;">
         <table class="adm-table" id="admUserTable">
           <thead><tr><th>User</th><th>Role</th><th>Xu</th><th>Thắng</th></tr></thead>
           <tbody></tbody>
@@ -273,9 +295,9 @@
     </div>
 
     <div class="card">
-      <h2>Chỉnh Chỉ Số Tướng & Phòng</h2>
+      <h2>Chỉnh Chỉ Số Tướng, Phòng & Sao Lưu</h2>
       <div id="admHeroEditor" class="col"></div>
-      <hr style="width:100%;border:0;border-top:1px solid #2e3963;" />
+      <hr style="width:100%;border:0;border-top:1px solid #2e3b6b;" />
       <div class="row">
         <input id="admRoomCode" type="number" placeholder="Mã phòng 6 số cần xóa" style="flex:1;" />
         <button id="btnAdmDelRoom" class="danger">Xóa phòng</button>
@@ -289,7 +311,7 @@
   </div>
 </section>
 
-<!-- BATTLE -->
+<!-- 5. BATTLE -->
 <section id="battleScreen" class="screen">
   <div class="battle-hud">
     <div>
@@ -322,10 +344,10 @@
         <button class="touch-btn" id="btnJump">▲<small>W</small></button>
       </div>
       <div class="pad-group">
-        <button class="touch-btn" id="btnSk0">Đánh<small>J</small></button>
-        <button class="touch-btn" id="btnSk1">Skill 1<small>K</small></button>
-        <button class="touch-btn" id="btnSk2">Skill 2<small>L</small></button>
-        <button class="touch-btn ulti" id="btnSk3">Ulti<small>U</small></button>
+        <button class="touch-btn" id="btnSk0"><span class="sk-lbl">Đánh</span><small>J</small><span class="cd-overlay"></span></button>
+        <button class="touch-btn" id="btnSk1"><span class="sk-lbl">Skill 1</span><small>K</small><span class="cd-overlay"></span></button>
+        <button class="touch-btn" id="btnSk2"><span class="sk-lbl">Skill 2</span><small>L</small><span class="cd-overlay"></span></button>
+        <button class="touch-btn ulti" id="btnSk3"><span class="sk-lbl">Ulti</span><small>U</small><span class="cd-overlay"></span></button>
       </div>
     </div>
   </div>
@@ -340,20 +362,27 @@
 </div>
 
 <script type="module">
+  const $ = (id) => document.getElementById(id);
+
+  /* Tùy chọn bật Firebase Realtime Database cho online 2 máy khác mạng */
   const firebaseConfig = null;
   let fb = null, fbDb = null;
   if (firebaseConfig?.databaseURL) {
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
-    const dbMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js");
-    fbDb = dbMod.getDatabase(initializeApp(firebaseConfig));
-    fb = dbMod;
-    syncStatus.textContent = "Chế độ lưu: Online Firebase Realtime DB";
+    try {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+      const dbMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js");
+      fbDb = dbMod.getDatabase(initializeApp(firebaseConfig));
+      fb = dbMod;
+      $("syncStatus").textContent = "Chế độ lưu: Online Firebase Realtime DB";
+    } catch (err) {
+      console.warn("Firebase fallback to localStorage:", err);
+    }
   }
 
-  /* ĐẦY ĐỦ 5 TƯỚNG: GOKU + 4 TƯỚNG CŨ */
+  /* DANH SÁCH 5 TƯỚNG PIXEL ĐẦY ĐỦ */
   const DEFAULT_HEROES = [
     {
-      id: "goku", name: "Goku", title: "Chiến Binh Saiya", price: 0, hp: 1120, atk: 115, speed: 310,
+      id: "goku", name: "Goku", title: "Chiến Binh Saiya", price: 0, hp: 1120, atk: 115, speed: 315,
       colors: { hair: "#161926", ssjHair: "#ffd426", skin: "#f7cfa4", gi: "#ff6a00", scarf: "#1d4ed8", weapon: "#38bdf8", aura: "#38bdf8", ssjAura: "#facc15" },
       weaponType: "aura",
       skills: [
@@ -409,7 +438,7 @@
     }
   ];
 
-  const U_KEY = "apd_full_users_v1", S_KEY = "apd_full_session_v1", H_CFG_KEY = "apd_full_heroes_v1";
+  const U_KEY = "apd_v3_users", S_KEY = "apd_v3_session", H_CFG_KEY = "apd_v3_heroes";
   let HEROES = JSON.parse(localStorage.getItem(H_CFG_KEY) || "null") || structuredClone(DEFAULT_HEROES);
   const getHero = (id) => HEROES.find(h => h.id === id) || HEROES[0];
 
@@ -425,6 +454,7 @@
 
   let user = null;
   async function persistUser() {
+    if (!user) return;
     const all = loadUsers(); all[user.username] = user; saveUsers(all);
     localStorage.setItem(S_KEY, user.username);
     if (fb) await fb.set(fb.ref(fbDb, `users/${user.username}`), user);
@@ -441,7 +471,7 @@
     updateLobby();
   }
 
-  /* VẼ PIXEL */
+  /* VẼ MAP & ĐẤU SĨ */
   const WORLD_W = 1600, GROUND_Y = 365;
   function drawFighter(ctx, f, camX, t) {
     const h = f.hero, powered = (f.powerTimer || 0) > 0;
@@ -449,26 +479,39 @@
     const aura = powered ? h.colors.ssjAura : h.colors.aura;
     const sx = f.x - camX, sy = f.y;
     ctx.save(); ctx.translate(sx, sy);
+
     if (powered || f.state === "beam") {
-      ctx.fillStyle = aura + "44"; ctx.beginPath(); ctx.arc(0, -36, 44 + Math.sin(t * 22) * 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = aura + "44";
+      ctx.beginPath(); ctx.arc(0, -36, 44 + Math.sin(t * 22) * 6, 0, Math.PI * 2); ctx.fill();
     }
     if ((f.shield || 0) > 0) {
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -38, 46, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, -38, 46, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.scale(f.facing || 1, 1);
     const bob = Math.abs(f.vx || 0) > 20 ? Math.sin(t * 18) * 3 : Math.sin(t * 5) * 1.5;
+
     ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(-18, -2, 36, 7);
-    ctx.fillStyle = h.colors.gi; ctx.fillRect(-13, -24 + bob * 0.4, 10, 22); ctx.fillRect(3, -24 - bob * 0.4, 10, 22);
+    ctx.fillStyle = h.colors.gi;
+    ctx.fillRect(-13, -24 + bob * 0.4, 10, 22);
+    ctx.fillRect(3, -24 - bob * 0.4, 10, 22);
     ctx.fillRect(-15, -52 + bob, 30, 29);
     ctx.fillStyle = h.colors.scarf; ctx.fillRect(-16, -32 + bob, 32, 6);
+
     const ext = f.state === "beam" ? 22 : (f.state === "atk" ? 14 : 0);
     ctx.fillStyle = h.colors.skin; ctx.fillRect(10, -45 + bob, 10 + ext, 8);
     ctx.fillRect(-12, -76 + bob, 24, 24);
     ctx.fillStyle = hair;
-    ctx.beginPath(); ctx.moveTo(-16, -68 + bob); ctx.lineTo(-22, -84 + bob); ctx.lineTo(-8, -82 + bob); ctx.lineTo(0, -98 + bob); ctx.lineTo(9, -82 + bob); ctx.lineTo(22, -86 + bob); ctx.lineTo(15, -67 + bob); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-16, -68 + bob); ctx.lineTo(-22, -84 + bob); ctx.lineTo(-8, -82 + bob);
+    ctx.lineTo(0, -98 + bob); ctx.lineTo(9, -82 + bob); ctx.lineTo(22, -86 + bob); ctx.lineTo(15, -67 + bob);
+    ctx.closePath(); ctx.fill();
     ctx.fillStyle = "#111"; ctx.fillRect(4, -66 + bob, 5, 3);
     if (h.weaponType === "katana") { ctx.fillStyle = h.colors.weapon; ctx.fillRect(12, -46 + bob, 24, 4); }
-    ctx.scale(f.facing || 1, 1); ctx.fillStyle = "#fff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(f.name, 0, -104 + bob);
+
+    ctx.scale(f.facing || 1, 1);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(f.name, 0, -104 + bob);
     ctx.restore();
   }
 
@@ -478,6 +521,7 @@
     else if (mapId === "night") { g.addColorStop(0, "#0b0f26"); g.addColorStop(1, "#2a1f47"); }
     else { g.addColorStop(0, "#1e1b4b"); g.addColorStop(0.55, "#c2410c"); g.addColorStop(1, "#fbbf24"); }
     ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 440);
+
     ctx.fillStyle = mapId === "sky" ? "rgba(255,255,255,0.65)" : "#312e81";
     for (let i = 0; i < 12; i++) {
       const px = (i * 220 - camX * 0.35) % 2400;
@@ -486,49 +530,59 @@
     ctx.fillStyle = mapId === "sky" ? "#f8fafc" : "#1f2235"; ctx.fillRect(0, GROUND_Y, 960, 80);
     ctx.fillStyle = "#f59e0b"; ctx.fillRect(0, GROUND_Y, 960, 6);
     ctx.fillStyle = "rgba(255,255,255,0.35)";
-    for (let wx = 100; wx < WORLD_W; wx += 200) { const sx = wx - camX; if (sx > -40 && sx < 1000) ctx.fillRect(sx, GROUND_Y + 18, 12, 6); }
+    for (let wx = 100; wx < WORLD_W; wx += 200) {
+      const sx = wx - camX;
+      if (sx > -40 && sx < 1000) ctx.fillRect(sx, GROUND_Y + 18, 12, 6);
+    }
   }
 
-  /* MÀN HÌNH & AUTH */
-  const showScreen = (id) => { document.querySelectorAll(".screen").forEach(e => e.classList.remove("active")); document.getElementById(id).classList.add("active"); };
+  /* ĐIỀU HƯỚNG & SẢNH */
+  const showScreen = (id) => {
+    document.querySelectorAll(".screen").forEach(e => e.classList.remove("active"));
+    $(id).classList.add("active");
+  };
 
   function updateLobby() {
     if (!user) return;
-    hudName.textContent = user.username;
-    hudCoins.textContent = user.coins;
-    shopCoins.textContent = user.coins;
-    hudWins.textContent = user.wins || 0;
-    badgeRole.className = user.isAdmin ? "badge admin" : "badge";
-    btnGoAdmin.style.display = user.isAdmin ? "inline-block" : "none";
+    $("hudName").textContent = user.username;
+    $("hudCoins").textContent = user.coins;
+    $("shopCoins").textContent = user.coins;
+    $("hudWins").textContent = user.wins || 0;
+    $("badgeRole").className = user.isAdmin ? "badge admin" : "badge";
+    $("btnGoAdmin").style.display = user.isAdmin ? "inline-block" : "none";
+
     const h = getHero(user.selected);
-    selName.textContent = `${h.name} — ${h.title}`;
-    selStats.textContent = `HP ${h.hp} • ATK ${h.atk} • Tốc độ ${h.speed}`;
-    selSkills.innerHTML = h.skills.map((s, i) => `<b>${i === 3 ? "ULTI" : "S" + i}:</b> ${s.name} (${s.mpCost} MP) — ${s.desc}`).join("<br>");
-    const cx = lobbyPreview.getContext("2d"); cx.clearRect(0, 0, 120, 120);
+    $("selName").textContent = `${h.name} — ${h.title}`;
+    $("selStats").textContent = `HP ${h.hp} • ATK ${h.atk} • Tốc độ ${h.speed}`;
+    $("selSkills").innerHTML = h.skills.map((s, i) => `<b>${i === 3 ? "ULTI" : "S" + i}:</b> ${s.name} (${s.mpCost} MP) — ${s.desc}`).join("<br>");
+    const cx = $("lobbyPreview").getContext("2d");
+    cx.clearRect(0, 0, 120, 120);
     drawFighter(cx, { name: h.name, hero: h, x: 60, y: 108, vx: 0, facing: 1, powerTimer: 0, shield: 0, state: "idle" }, 0, 0);
   }
 
-  btnRegister.onclick = async () => {
-    const u = authUser.value.trim().toLowerCase(), p = authPass.value.trim();
-    if (u.length < 3 || p.length < 3) return authErr.textContent = "Tối thiểu 3 ký tự.";
-    if (await getUser(u)) return authErr.textContent = "Tài khoản đã tồn tại.";
+  $("btnRegister").onclick = async () => {
+    const u = $("authUser").value.trim().toLowerCase(), p = $("authPass").value.trim();
+    if (u.length < 3 || p.length < 3) return $("authErr").textContent = "Tối thiểu 3 ký tự.";
+    if (!/^[a-z0-9_]+$/.test(u)) return $("authErr").textContent = "Tên chỉ gồm chữ thường, số hoặc dấu _.";
+    if (await getUser(u)) return $("authErr").textContent = "Tài khoản đã tồn tại.";
     user = { username: u, pass: p, isAdmin: false, coins: 2500, wins: 0, owned: ["goku", "kuro_blade"], selected: "goku" };
-    await persistUser(); showScreen("lobbyScreen");
+    await persistUser(); $("authErr").textContent = ""; showScreen("lobbyScreen");
   };
-  btnLogin.onclick = async () => {
-    const u = authUser.value.trim().toLowerCase(), p = authPass.value.trim();
+  $("btnLogin").onclick = async () => {
+    const u = $("authUser").value.trim().toLowerCase(), p = $("authPass").value.trim();
     const d = await getUser(u);
-    if (!d || d.pass !== p) return authErr.textContent = "Sai tài khoản hoặc mật khẩu.";
-    user = d; localStorage.setItem(S_KEY, u); updateLobby(); showScreen("lobbyScreen");
+    if (!d || d.pass !== p) return $("authErr").textContent = "Sai tài khoản hoặc mật khẩu.";
+    user = d; localStorage.setItem(S_KEY, u); updateLobby(); $("authErr").textContent = ""; showScreen("lobbyScreen");
   };
-  btnLogout.onclick = () => { localStorage.removeItem(S_KEY); user = null; showScreen("authScreen"); };
+  $("btnLogout").onclick = () => { leaveRoom(); localStorage.removeItem(S_KEY); user = null; showScreen("authScreen"); };
 
   const savedSession = localStorage.getItem(S_KEY);
   if (savedSession) { const d = await getUser(savedSession); if (d) { user = d; updateLobby(); showScreen("lobbyScreen"); } }
 
   /* SHOP */
   function renderShop() {
-    shopGrid.innerHTML = "";
+    const grid = $("shopGrid");
+    grid.innerHTML = "";
     HEROES.forEach(h => {
       const owned = user.owned.includes(h.id), sel = user.selected === h.id;
       const card = document.createElement("div");
@@ -542,26 +596,27 @@
         else { if (user.coins < h.price) return alert("Không đủ Xu!"); user.coins -= h.price; user.owned.push(h.id); user.selected = h.id; }
         await persistUser(); renderShop();
       };
-      shopGrid.appendChild(card);
+      grid.appendChild(card);
     });
   }
-  btnGoShop.onclick = () => { renderShop(); showScreen("shopScreen"); };
-  btnBackLobby.onclick = () => { updateLobby(); showScreen("lobbyScreen"); };
+  $("btnGoShop").onclick = () => { renderShop(); showScreen("shopScreen"); };
+  $("btnBackLobby").onclick = () => { updateLobby(); showScreen("lobbyScreen"); };
 
-  /* ADMIN PANEL */
+  /* ADMIN */
   function renderAdmin() {
     const all = loadUsers();
-    const tbody = admUserTable.querySelector("tbody");
+    const tbody = $("admUserTable").querySelector("tbody");
     tbody.innerHTML = "";
     Object.values(all).forEach(u => {
       const tr = document.createElement("tr");
       tr.innerHTML = `<td>${u.username}</td><td>${u.isAdmin ? "ADMIN" : "USER"}</td><td>${u.coins}</td><td>${u.wins || 0}</td>`;
       tr.style.cursor = "pointer";
-      tr.onclick = () => { admTargetUser.value = u.username; admSetCoins.value = u.coins; admSetWins.value = u.wins || 0; };
+      tr.onclick = () => { $("admTargetUser").value = u.username; $("admSetCoins").value = u.coins; $("admSetWins").value = u.wins || 0; };
       tbody.appendChild(tr);
     });
 
-    admHeroEditor.innerHTML = "";
+    const editor = $("admHeroEditor");
+    editor.innerHTML = "";
     HEROES.forEach((h, idx) => {
       const row = document.createElement("div");
       row.className = "row";
@@ -571,103 +626,146 @@
         Giá <input type="number" value="${h.price}" style="width:66px" data-k="price">
         <button class="primary" style="padding:4px 8px;">Lưu</button>`;
       row.querySelector("button").onclick = () => {
-        HEROES[idx].hp = Number(row.querySelector('[data-k="hp"]').value) || h.hp;
-        HEROES[idx].atk = Number(row.querySelector('[data-k="atk"]').value) || h.atk;
+        HEROES[idx].hp = Math.max(100, Number(row.querySelector('[data-k="hp"]').value) || h.hp);
+        HEROES[idx].atk = Math.max(10, Number(row.querySelector('[data-k="atk"]').value) || h.atk);
         HEROES[idx].price = Math.max(0, Number(row.querySelector('[data-k="price"]').value) || 0);
-        saveHeroConfig(); admMsg.textContent = `Đã lưu chỉ số ${h.name}.`;
+        saveHeroConfig(); $("admMsg").textContent = `Đã lưu chỉ số ${h.name}.`;
       };
-      admHeroEditor.appendChild(row);
+      editor.appendChild(row);
     });
   }
-  btnGoAdmin.onclick = () => { if (!user?.isAdmin) return; renderAdmin(); showScreen("adminScreen"); };
-  btnBackAdmin.onclick = () => { updateLobby(); showScreen("lobbyScreen"); };
-  btnResetHeroConfig.onclick = () => { HEROES = structuredClone(DEFAULT_HEROES); saveHeroConfig(); renderAdmin(); admMsg.textContent = "Đã khôi phục chỉ số gốc."; };
+  $("btnGoAdmin").onclick = () => { if (!user?.isAdmin) return; renderAdmin(); showScreen("adminScreen"); };
+  $("btnBackAdmin").onclick = () => { updateLobby(); showScreen("lobbyScreen"); };
+  $("btnResetHeroConfig").onclick = () => { HEROES = structuredClone(DEFAULT_HEROES); saveHeroConfig(); renderAdmin(); $("admMsg").textContent = "Đã khôi phục chỉ số gốc."; };
 
-  btnAdmSaveUser.onclick = async () => {
-    const name = admTargetUser.value.trim().toLowerCase();
+  $("btnAdmSaveUser").onclick = async () => {
+    const name = $("admTargetUser").value.trim().toLowerCase();
     const all = loadUsers();
-    if (!all[name]) return admMsg.textContent = "Không tìm thấy user.";
-    if (admSetCoins.value !== "") all[name].coins = Number(admSetCoins.value);
-    if (admSetWins.value !== "") all[name].wins = Number(admSetWins.value);
+    if (!all[name]) return $("admMsg").textContent = "Không tìm thấy user.";
+    if ($("admSetCoins").value !== "") all[name].coins = Number($("admSetCoins").value);
+    if ($("admSetWins").value !== "") all[name].wins = Number($("admSetWins").value);
     saveUsers(all);
     if (fb) await fb.set(fb.ref(fbDb, `users/${name}`), all[name]);
     if (user.username === name) user = all[name];
-    updateLobby(); renderAdmin(); admMsg.textContent = `Đã cập nhật ${name}.`;
+    updateLobby(); renderAdmin(); $("admMsg").textContent = `Đã cập nhật ${name}.`;
   };
-  btnAdmUnlockAll.onclick = async () => {
-    const name = admTargetUser.value.trim().toLowerCase();
+  $("btnAdmUnlockAll").onclick = async () => {
+    const name = $("admTargetUser").value.trim().toLowerCase();
     const all = loadUsers();
-    if (!all[name]) return admMsg.textContent = "Không tìm thấy user.";
+    if (!all[name]) return $("admMsg").textContent = "Không tìm thấy user.";
     all[name].owned = HEROES.map(h => h.id);
     saveUsers(all);
     if (user.username === name) user = all[name];
-    renderAdmin(); admMsg.textContent = `Đã mở full tướng cho ${name}.`;
+    renderAdmin(); $("admMsg").textContent = `Đã mở full tướng cho ${name}.`;
   };
-  btnAdmToggleRole.onclick = () => {
-    const name = admTargetUser.value.trim().toLowerCase();
+  $("btnAdmToggleRole").onclick = () => {
+    const name = $("admTargetUser").value.trim().toLowerCase();
     const all = loadUsers();
-    if (!all[name]) return admMsg.textContent = "Không tìm thấy user.";
+    if (!all[name]) return $("admMsg").textContent = "Không tìm thấy user.";
     all[name].isAdmin = !all[name].isAdmin;
     saveUsers(all);
     if (user.username === name) user = all[name];
-    updateLobby(); renderAdmin(); admMsg.textContent = `Quyền của ${name}: ${all[name].isAdmin ? "ADMIN" : "USER"}.`;
+    updateLobby(); renderAdmin(); $("admMsg").textContent = `Quyền ${name}: ${all[name].isAdmin ? "ADMIN" : "USER"}.`;
   };
-  btnAdmDelRoom.onclick = async () => {
-    const code = admRoomCode.value.trim();
+  $("btnAdmDelRoom").onclick = async () => {
+    const code = $("admRoomCode").value.trim();
     localStorage.removeItem("apd_room_" + code);
     if (fb) await fb.remove(fb.ref(fbDb, `rooms/${code}`));
-    admMsg.textContent = `Đã xóa phòng ${code}.`;
+    $("admMsg").textContent = `Đã xóa phòng ${code}.`;
   };
-  btnExportJson.onclick = () => { admJsonBox.value = JSON.stringify({ users: loadUsers(), heroes: HEROES }, null, 2); };
-  btnImportJson.onclick = () => {
+  $("btnExportJson").onclick = () => { $("admJsonBox").value = JSON.stringify({ users: loadUsers(), heroes: HEROES }, null, 2); };
+  $("btnImportJson").onclick = () => {
     try {
-      const parsed = JSON.parse(admJsonBox.value);
+      const parsed = JSON.parse($("admJsonBox").value);
       if (parsed.users) saveUsers(parsed.users);
       if (Array.isArray(parsed.heroes)) { HEROES = parsed.heroes; saveHeroConfig(); }
-      renderAdmin(); admMsg.textContent = "Nhập JSON thành công.";
-    } catch { admMsg.textContent = "JSON không hợp lệ."; }
+      renderAdmin(); $("admMsg").textContent = "Nhập JSON thành công.";
+    } catch { $("admMsg").textContent = "JSON không hợp lệ."; }
   };
 
   /* PHÒNG 6 SỐ */
   let roomCode = null, roomRole = "bot", roomTimer = null;
   const rKey = (c) => "apd_room_" + c;
-  async function writeRoom(c, d) { if (fb) await fb.set(fb.ref(fbDb, `rooms/${c}`), d); else localStorage.setItem(rKey(c), JSON.stringify(d)); }
-  async function readRoom(c) { if (fb) { const s = await fb.get(fb.ref(fbDb, `rooms/${c}`)); return s.exists() ? s.val() : null; } const raw = localStorage.getItem(rKey(c)); return raw ? JSON.parse(raw) : null; }
+  async function writeRoom(c, d) {
+    if (fb) await fb.set(fb.ref(fbDb, `rooms/${c}`), d);
+    else localStorage.setItem(rKey(c), JSON.stringify(d));
+  }
+  async function patchRoomRole(c, roleKey, payload) {
+    if (fb) await fb.update(fb.ref(fbDb, `rooms/${c}/${roleKey}`), payload);
+    else {
+      const r = await readRoom(c);
+      if (!r) return;
+      r[roleKey] = payload;
+      localStorage.setItem(rKey(c), JSON.stringify(r));
+    }
+  }
+  async function readRoom(c) {
+    if (fb) { const s = await fb.get(fb.ref(fbDb, `rooms/${c}`)); return s.exists() ? s.val() : null; }
+    const raw = localStorage.getItem(rKey(c)); return raw ? JSON.parse(raw) : null;
+  }
   function watchRoom(c, cb) { clearInterval(roomTimer); roomTimer = setInterval(async () => cb(await readRoom(c)), 180); }
-  function leaveRoom() { clearInterval(roomTimer); roomCode = null; roomBox.style.display = "none"; btnCopyRoom.disabled = true; }
+  function leaveRoom() {
+    clearInterval(roomTimer); roomTimer = null;
+    roomCode = null; roomRole = "bot";
+    $("roomBox").style.display = "none"; $("btnCopyRoom").disabled = true; $("btnStartOnline").disabled = true;
+  }
 
   const urlRoom = new URLSearchParams(location.search).get("room");
-  if (urlRoom && /^\d{6}$/.test(urlRoom)) joinCodeInput.value = urlRoom;
+  if (urlRoom && /^\d{6}$/.test(urlRoom)) $("joinCodeInput").value = urlRoom;
 
-  btnCreateRoom.onclick = async () => {
+  $("btnCreateRoom").onclick = async () => {
     const code = String(Math.floor(100000 + Math.random() * 900000));
     const h = getHero(user.selected);
-    await writeRoom(code, { status: "waiting", map: mapSelect.value, p1: { name: user.username, heroId: h.id, x: 320, y: GROUND_Y, hp: h.hp, mp: 40, shield: 0, facing: 1, powerTimer: 0, state: "idle" }, p2: null });
-    roomCode = code; roomRole = "p1"; roomBox.style.display = "flex"; roomCodeText.textContent = code; btnCopyRoom.disabled = false;
+    await writeRoom(code, {
+      status: "waiting", map: $("mapSelect").value,
+      p1: { name: user.username, heroId: h.id, x: 320, y: GROUND_Y, hp: h.hp, mp: 40, shield: 0, facing: 1, powerTimer: 0, state: "idle" },
+      p2: null
+    });
+    roomCode = code; roomRole = "p1";
+    $("roomBox").style.display = "flex"; $("roomCodeText").textContent = code; $("btnCopyRoom").disabled = false;
+    $("roomStatus").textContent = "Đang chờ đối thủ nhập mã..."; $("btnStartOnline").disabled = true;
     watchRoom(code, (r) => {
       if (!r) return;
-      if (r.p2 && r.status === "waiting") { roomStatus.textContent = `${r.p2.name} đã vào phòng!`; btnStartOnline.disabled = false; }
-      if (r.status === "battle" && !battleScreen.classList.contains("active")) launchBattle("online", r.map, r);
+      if (r.p2 && r.status === "waiting") { $("roomStatus").textContent = `${r.p2.name} đã vào phòng!`; $("btnStartOnline").disabled = false; }
+      if (r.status === "battle" && !$("battleScreen").classList.contains("active")) launchBattle("online", r.map, r);
     });
   };
-  btnCopyRoom.onclick = () => { navigator.clipboard?.writeText(`${location.origin}${location.pathname}?room=${roomCode}`); alert("Đã copy link mời!"); };
-  btnStartOnline.onclick = async () => { const r = await readRoom(roomCode); r.status = "battle"; await writeRoom(roomCode, r); launchBattle("online", r.map, r); };
-  btnLeaveRoom.onclick = leaveRoom;
-  btnJoinRoom.onclick = async () => {
-    const code = joinCodeInput.value.trim();
+  $("btnCopyRoom").onclick = () => {
+    navigator.clipboard?.writeText(`${location.origin}${location.pathname}?room=${roomCode}`);
+    alert("Đã copy link mời!");
+  };
+  $("btnStartOnline").onclick = async () => {
+    const r = await readRoom(roomCode);
+    if (!r?.p2) return;
+    r.status = "battle";
+    await writeRoom(roomCode, r);
+    launchBattle("online", r.map, r);
+  };
+  $("btnLeaveRoom").onclick = leaveRoom;
+
+  $("btnJoinRoom").onclick = async () => {
+    const code = $("joinCodeInput").value.trim();
     const r = await readRoom(code);
-    if (!r) return roomErr.textContent = "Không tìm thấy phòng.";
+    if (!r) return $("roomErr").textContent = "Không tìm thấy phòng.";
+    if (r.p2 && r.p2.name !== user.username) return $("roomErr").textContent = "Phòng đã đủ 2 người.";
     const h = getHero(user.selected);
-    r.p2 = { name: user.username, heroId: h.id, x: 1220, y: GROUND_Y, hp: h.hp, mp: 40, shield: 0, facing: -1, powerTimer: 0, state: "idle" };
-    await writeRoom(code, r);
-    roomCode = code; roomRole = "p2"; roomBox.style.display = "flex"; roomCodeText.textContent = code; roomStatus.textContent = "Chờ chủ phòng bấm Vào trận...";
-    watchRoom(code, (nr) => { if (nr?.status === "battle" && !battleScreen.classList.contains("active")) launchBattle("online", nr.map, nr); });
+    const p2Payload = { name: user.username, heroId: h.id, x: 1220, y: GROUND_Y, hp: h.hp, mp: 40, shield: 0, facing: -1, powerTimer: 0, state: "idle" };
+    await patchRoomRole(code, "p2", p2Payload);
+    r.p2 = p2Payload;
+    roomCode = code; roomRole = "p2"; $("roomErr").textContent = "";
+    $("roomBox").style.display = "flex"; $("roomCodeText").textContent = code;
+    $("roomStatus").textContent = "Đã vào phòng! Chờ chủ phòng bấm Vào trận...";
+    watchRoom(code, (nr) => { if (nr?.status === "battle" && !$("battleScreen").classList.contains("active")) launchBattle("online", nr.map, nr); });
   };
 
   /* ENGINE CHIẾN ĐẤU */
   let game = null;
   const input = { left: false, right: false, jump: false };
-  const makeFighter = (name, hero, x, facing) => ({ name, hero, x, y: GROUND_Y, vx: 0, vy: 0, hp: hero.hp, maxHp: hero.hp, mp: 40, shield: 0, facing, cd: [0, 0, 0, 0], powerTimer: 0, state: "idle", stateTimer: 0, botTimer: 0.8 });
+  const makeFighter = (name, hero, x, facing) => ({
+    name, hero, x, y: GROUND_Y, vx: 0, vy: 0,
+    hp: hero.hp, maxHp: hero.hp, mp: 40, shield: 0,
+    facing, cd: [0, 0, 0, 0], powerTimer: 0, state: "idle", stateTimer: 0, botTimer: 0.8
+  });
 
   function launchBattle(mode, mapId, roomData = null) {
     const h1 = getHero(user.selected);
@@ -677,36 +775,46 @@
       mode, mapId, timer: 99, camX: 0, shake: 0, ended: false,
       p1: mode === "online" ? makeFighter(roomData.p1.name, getHero(roomData.p1.heroId), 320, 1) : makeFighter(user.username, h1, 320, 1),
       p2: mode === "online" ? makeFighter(roomData.p2.name, h2, 1220, -1) : makeFighter("Bot " + h2.name, h2, 1220, -1),
-      projectiles: [], beams: [], bolts: []
+      projectiles: [], beams: [], bolts: [], particles: []
     };
     const me = roomRole === "p2" ? game.p2 : game.p1;
-    me.hero.skills.forEach((s, i) => { document.getElementById("btnSk" + i).firstChild.textContent = s.name; });
+    me.hero.skills.forEach((s, i) => { $("btnSk" + i).querySelector(".sk-lbl").textContent = s.name; });
+    $("battleLog").textContent = "Trận đấu bắt đầu!";
     showScreen("battleScreen");
   }
-  btnPlayBot.onclick = () => { roomRole = "bot"; launchBattle("bot", mapSelect.value); };
+  $("btnPlayBot").onclick = () => { roomRole = "bot"; launchBattle("bot", $("mapSelect").value); };
+
+  function spawnParticles(x, y, col, count = 10) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2, spd = 90 + Math.random() * 240;
+      game.particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 60, col, life: 0.45 });
+    }
+  }
 
   function applyDamage(def, raw) {
     let dmg = Math.round(raw);
     if (def.shield > 0) { const abs = Math.min(def.shield, dmg); def.shield -= abs; dmg -= abs; }
     def.hp = Math.max(0, def.hp - dmg);
+    spawnParticles(def.x, def.y - 45, "#fde047", 8);
   }
 
   function triggerSkill(atk, def, idx) {
     const sk = atk.hero.skills[idx];
-    if (atk.cd[idx] > 0 || atk.mp < sk.mpCost) return;
+    if (!sk || atk.cd[idx] > 0 || atk.mp < sk.mpCost) return;
     atk.mp = Math.max(0, Math.min(100, atk.mp - sk.mpCost + (sk.mpGain || 0)));
     atk.cd[idx] = sk.cd;
     if (sk.heal) atk.hp = Math.min(atk.maxHp, atk.hp + sk.heal);
     if (sk.shield) atk.shield += sk.shield;
-    battleLog.textContent = `${atk.name} dùng ${sk.name}!`;
+    $("battleLog").textContent = `${atk.name} dùng ${sk.name}!`;
 
     if (sk.kind === "melee") {
       atk.state = "atk"; atk.stateTimer = 0.25;
       if (Math.abs(atk.x - def.x) < 130 && Math.abs(atk.y - def.y) < 75) { applyDamage(def, atk.hero.atk * sk.dmg); game.shake = 7; }
     } else if (sk.kind === "orb") {
       atk.state = "atk"; atk.stateTimer = 0.25;
-      game.projectiles.push({ owner: atk, x: atk.x + atk.facing * 26, y: atk.y - 45, vx: atk.facing * 620, dmg: atk.hero.atk * sk.dmg, col: atk.hero.colors.aura, life: 1.5 });
+      game.projectiles.push({ owner: atk, x: atk.x + atk.facing * 26, y: atk.y - 45, vx: atk.facing * 640, dmg: atk.hero.atk * sk.dmg, col: atk.hero.colors.aura, life: 1.5 });
     } else if (sk.kind === "teleport") {
+      spawnParticles(atk.x, atk.y - 40, atk.hero.colors.aura, 12);
       atk.x = Math.max(80, Math.min(WORLD_W - 80, def.x - atk.facing * 65));
       atk.facing = def.x >= atk.x ? 1 : -1;
       atk.state = "atk"; atk.stateTimer = 0.3;
@@ -724,7 +832,7 @@
   }
 
   function bindHold(id, prop) {
-    const el = document.getElementById(id);
+    const el = $(id);
     const on = (e) => { e.preventDefault(); input[prop] = true; el.classList.add("active-press"); };
     const off = () => { input[prop] = false; el.classList.remove("active-press"); };
     el.addEventListener("pointerdown", on); el.addEventListener("pointerup", off); el.addEventListener("pointerleave", off); el.addEventListener("pointercancel", off);
@@ -733,7 +841,9 @@
 
   const myFighter = () => roomRole === "p2" ? game?.p2 : game?.p1;
   const foeFighter = () => roomRole === "p2" ? game?.p1 : game?.p2;
-  [0, 1, 2, 3].forEach(i => { document.getElementById("btnSk" + i).onclick = () => { if (game && !game.ended) triggerSkill(myFighter(), foeFighter(), i); }; });
+  [0, 1, 2, 3].forEach(i => {
+    $("btnSk" + i).onclick = () => { if (game && !game.ended) triggerSkill(myFighter(), foeFighter(), i); };
+  });
 
   window.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
@@ -749,14 +859,14 @@
     if (k === "a") input.left = false; if (k === "d") input.right = false; if (k === "w") input.jump = false;
   });
 
-  const bCtx = battleCanvas.getContext("2d");
+  const bCtx = $("battleCanvas").getContext("2d");
   let lastT = 0, netSyncAcc = 0;
 
   async function loop(ts) {
     const t = ts / 1000, dt = Math.min(0.05, t - lastT || 0.016); lastT = t;
-    if (game && battleScreen.classList.contains("active") && !game.ended) {
+    if (game && $("battleScreen").classList.contains("active") && !game.ended) {
       game.timer = Math.max(0, game.timer - dt);
-      arenaTimer.textContent = Math.ceil(game.timer);
+      $("arenaTimer").textContent = Math.ceil(game.timer);
 
       const me = myFighter(), foe = foeFighter();
       me.vx = 0;
@@ -802,27 +912,32 @@
         return b.life > 0;
       });
       game.bolts = game.bolts.filter(l => (l.life -= dt) > 0);
+      game.particles = game.particles.filter(pt => { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; return pt.life > 0; });
 
       if (game.mode === "online" && roomCode) {
         netSyncAcc += dt;
         if (netSyncAcc > 0.14) {
           netSyncAcc = 0;
+          const myPayload = { name: me.name, heroId: me.hero.id, x: me.x, y: me.y, hp: me.hp, mp: me.mp, shield: me.shield, facing: me.facing, powerTimer: me.powerTimer, state: me.state };
+          await patchRoomRole(roomCode, roomRole, myPayload);
           const r = await readRoom(roomCode);
-          if (r) {
-            r[roomRole] = { name: me.name, heroId: me.hero.id, x: me.x, y: me.y, hp: me.hp, mp: me.mp, shield: me.shield, facing: me.facing, powerTimer: me.powerTimer, state: me.state };
-            const otherKey = roomRole === "p1" ? "p2" : "p1";
-            if (r[otherKey]) { Object.assign(foe, r[otherKey]); foe.hero = getHero(r[otherKey].heroId); }
-            await writeRoom(roomCode, r);
-          }
+          const otherKey = roomRole === "p1" ? "p2" : "p1";
+          if (r?.[otherKey]) { Object.assign(foe, r[otherKey]); foe.hero = getHero(r[otherKey].heroId); }
         }
       }
 
       game.camX += (Math.max(0, Math.min(WORLD_W - 960, me.x - 420)) - game.camX) * 0.14;
-      bNameP1.textContent = me.name; bHpP1.textContent = `${me.hp}${me.shield > 0 ? ` (+${me.shield})` : ""}`;
-      bHpBarP1.style.width = `${me.hp / me.maxHp * 100}%`; bMpBarP1.style.width = `${me.mp}%`;
-      bNameP2.textContent = foe.name; bHpP2.textContent = `${foe.hp}${foe.shield > 0 ? ` (+${foe.shield})` : ""}`;
-      bHpBarP2.style.width = `${foe.hp / foe.maxHp * 100}%`; bMpBarP2.style.width = `${foe.mp}%`;
-      [0, 1, 2, 3].forEach(i => { document.getElementById("btnSk" + i).disabled = me.cd[i] > 0 || me.mp < me.hero.skills[i].mpCost; });
+      $("bNameP1").textContent = me.name; $("bHpP1").textContent = `${me.hp}${me.shield > 0 ? ` (+${me.shield})` : ""}`;
+      $("bHpBarP1").style.width = `${me.hp / me.maxHp * 100}%`; $("bMpBarP1").style.width = `${me.mp}%`;
+      $("bNameP2").textContent = foe.name; $("bHpP2").textContent = `${foe.hp}${foe.shield > 0 ? ` (+${foe.shield})` : ""}`;
+      $("bHpBarP2").style.width = `${foe.hp / foe.maxHp * 100}%`; $("bMpBarP2").style.width = `${foe.mp}%`;
+
+      [0, 1, 2, 3].forEach(i => {
+        const btn = $("btnSk" + i), cdEl = btn.querySelector(".cd-overlay"), rem = me.cd[i];
+        btn.disabled = rem > 0 || me.mp < me.hero.skills[i].mpCost;
+        if (rem > 0) { cdEl.style.display = "flex"; cdEl.textContent = rem.toFixed(1); }
+        else cdEl.style.display = "none";
+      });
 
       bCtx.save();
       if (game.shake > 0) { bCtx.translate((Math.random() - .5) * game.shake, (Math.random() - .5) * game.shake); game.shake = Math.max(0, game.shake - dt * 45); }
@@ -831,6 +946,7 @@
       game.projectiles.forEach(p => { bCtx.fillStyle = p.col; bCtx.beginPath(); bCtx.arc(p.x - game.camX, p.y, 16, 0, Math.PI * 2); bCtx.fill(); });
       game.beams.forEach(b => { const sx = b.x - game.camX; bCtx.globalAlpha = Math.min(1, b.life * 2); bCtx.fillStyle = b.col; bCtx.fillRect(b.dir > 0 ? sx : sx - 900, b.y - 24, 900, 48); bCtx.globalAlpha = 1; });
       game.bolts.forEach(l => { const sx = l.x - game.camX; bCtx.globalAlpha = Math.min(1, l.life * 2); bCtx.fillStyle = l.col; bCtx.fillRect(sx - 18, 0, 36, GROUND_Y); bCtx.globalAlpha = 1; });
+      game.particles.forEach(pt => { bCtx.globalAlpha = Math.max(0, pt.life * 2.2); bCtx.fillStyle = pt.col; bCtx.fillRect(pt.x - game.camX - 4, pt.y - 4, 8, 8); bCtx.globalAlpha = 1; });
       bCtx.restore();
 
       if (game.p1.hp <= 0 || game.p2.hp <= 0 || game.timer <= 0) {
@@ -838,17 +954,17 @@
         const win = me.hp >= foe.hp;
         user.coins += win ? 160 : 50; if (win) user.wins = (user.wins || 0) + 1;
         await persistUser();
-        resTitle.textContent = win ? "CHIẾN THẮNG! 🏆" : "THẤT BẠI!";
-        resDesc.textContent = `+${win ? 160 : 50} Xu`;
-        resultModal.classList.add("show");
+        $("resTitle").textContent = win ? "CHIẾN THẮNG! 🏆" : "THẤT BẠI!";
+        $("resDesc").textContent = `+${win ? 160 : 50} Xu`;
+        $("resultModal").classList.add("show");
       }
     }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 
-  btnQuitBattle.onclick = () => { game = null; leaveRoom(); showScreen("lobbyScreen"); };
-  btnResOk.onclick = () => { resultModal.classList.remove("show"); game = null; leaveRoom(); showScreen("lobbyScreen"); };
+  $("btnQuitBattle").onclick = () => { game = null; leaveRoom(); updateLobby(); showScreen("lobbyScreen"); };
+  $("btnResOk").onclick = () => { $("resultModal").classList.remove("show"); game = null; leaveRoom(); updateLobby(); showScreen("lobbyScreen"); };
 </script>
 </body>
 </html>
